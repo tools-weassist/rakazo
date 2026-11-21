@@ -3,7 +3,7 @@
   "productName": "Wea",
   "version": "0.13.0",
   "author": {
-    "name": "Wea"
+    "name": "WeAssist"
   },
   "license": "Apache-2.0",
   "type": "module",
@@ -38,7 +38,7 @@
     "yaml": "2.9.1"
   },
   "build": {
-    "appId": "dev.rakazo.desktop",
+    "appId": "io.weassist.wea",
     "directories": {
       "output": "out",
       "buildResources": "assets"
@@ -62,11 +62,11 @@
       }
     ],
     "extraMetadata": {
-      "name": "rakazo",
+      "name": "wea",
       "main": "dist/main.js"
     },
     "mac": {
-      "icon": "../../packages/ui-tokens/assets/Rakazo.icon",
+      "icon": "assets/icon.icns",
       "category": "public.app-category.productivity",
       "x64ArchFiles": "{**/node_modules/@koromix/koffi-darwin-*/darwin_*/koffi.node,**/node_modules/@oxc-parser/binding-darwin-*/parser.darwin-*.node}",
       "entitlements": "assets/entitlements.mac.plist",
@@ -131,7 +131,7 @@
       "verifyUpdateCodeSignature": true
     },
     "linux": {
-      "executableName": "rakazo",
+      "executableName": "wea",
       "icon": "assets/icon.png",
       "target": [
         "AppImage"
@@ -140,7 +140,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "elie222",
+        "owner": "tools-weassist",
         "repo": "rakazo"
       }
     ]
