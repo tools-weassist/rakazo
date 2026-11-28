@@ -80,8 +80,8 @@ export const FR_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter} vous a invité à rejoindre {organization} sur Wea.",
   "Join {organization}": "Rejoindre {organization}",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "Cette invitation expire dans 7 jours. Connectez-vous avec cette adresse e-mail pour l’accepter.",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "Cette invitation expire dans 7 jours. Connectez-vous ou créez un compte avec cette adresse e-mail pour l’accepter.",
   "{inviter} invited you to {space} on Wea": "{inviter} vous a invité à rejoindre {space} sur Wea",
   "{inviter} invited you to join {space} on Wea.":
     "{inviter} vous a invité à rejoindre {space} sur Wea.",
