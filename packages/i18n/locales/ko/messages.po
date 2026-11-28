@@ -16067,6 +16067,10 @@ msgstr "기억하는 내용"
 msgid "What result will you demonstrate?"
 msgstr "어떤 작업을 직접 보여줄까요?"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What should I call you?"
+msgstr ""
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "이 루틴이 실행될 때마다 무엇을 해야 하나요?"
@@ -16728,7 +16732,7 @@ msgid "Your card was not charged"
 msgstr "카드로 결제되지 않았습니다"
 
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Your chats are private. Nothing is sent or shared without your yes. What should I call you?"
+msgid "Your chats are private. Nothing is sent or shared without your yes."
 msgstr ""
 
 #: apps/mobile/app/computer.tsx

@@ -16061,6 +16061,10 @@ msgstr "สิ่งที่มันจดจำ"
 msgid "What result will you demonstrate?"
 msgstr "จะสาธิตผลลัพธ์อะไร"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What should I call you?"
+msgstr ""
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "รูทีนนี้ควรทำอะไรทุกครั้งที่รัน"
@@ -16722,7 +16726,7 @@ msgid "Your card was not charged"
 msgstr "ยังไม่มีการตัดเงินจากบัตร"
 
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Your chats are private. Nothing is sent or shared without your yes. What should I call you?"
+msgid "Your chats are private. Nothing is sent or shared without your yes."
 msgstr ""
 
 #: apps/mobile/app/computer.tsx

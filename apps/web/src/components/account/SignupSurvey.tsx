@@ -290,7 +290,7 @@ export function SignupSurvey({
     <div key={screen} className="wo-enter flex min-h-[560px] flex-col">
       {screen === "hello" ? (
         <>
-          <div className="flex flex-1 flex-col items-center justify-center text-center">
+          <div className="wo-step-top flex flex-1 flex-col items-center text-center">
             <div className="wo-halo">
               <WeaBotFace kind="chief" size={120} greet />
             </div>
@@ -309,7 +309,7 @@ export function SignupSurvey({
             <Trans>Let's go!</Trans>
             <ArrowRight size={18} aria-hidden />
           </button>
-          <div className="mt-20 flex flex-col items-center">
+          <div className="flex flex-col items-center">
             <button type="button" className="wo-link wo-skip" onClick={() => submit({})}>
               <Trans>Skip for now</Trans>
             </button>
@@ -319,19 +319,14 @@ export function SignupSurvey({
 
       {screen === "name" ? (
         <>
-          <h1 ref={headingRef} tabIndex={-1} className="wo-question">
-            <Trans>
-              Hi, I'm <span className="wo-teal">Chief</span>
-            </Trans>
+          <h1 ref={headingRef} tabIndex={-1} className="wo-question wo-step-top">
+            <Trans>What should I call you?</Trans>
           </h1>
           <p className="wo-sub">
-            <Trans>
-              Your chats are private. Nothing is sent or shared without your yes. What should I call
-              you?
-            </Trans>
+            <Trans>Your chats are private. Nothing is sent or shared without your yes.</Trans>
           </p>
           <form
-            className="relative my-auto py-16"
+            className="relative mt-7"
             onSubmit={(event) => {
               event.preventDefault();
               advance();
@@ -357,7 +352,7 @@ export function SignupSurvey({
               </div>
             </div>
           </form>
-          <div className="mt-auto flex justify-center">
+          <div className="mt-4 flex justify-center">
             <button type="button" className="wo-quiet" onClick={back}>
               <Trans>Back</Trans>
             </button>
