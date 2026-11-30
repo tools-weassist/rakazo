@@ -345,8 +345,9 @@ export function LandingPage() {
               </h2>
               <p className="wea-lead">
                 <Trans>
-                  Give each bot its own job, and add another when the work grows. You keep the final
-                  say on everything.
+                  Give each bot its own job, and add another when the work grows. Every bot gets
+                  its own cloud computer, where it can use files, a browser and apps. You keep the
+                  final say on everything.
                 </Trans>
               </p>
             </div>

@@ -7600,7 +7600,7 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "送朋友 {weeks} 周免费"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
-msgid "Give each bot its own job, and add another when the work grows. You keep the final say on everything."
+msgid "Give each bot its own job, and add another when the work grows. Every bot gets its own cloud computer, where it can use files, a browser and apps. You keep the final say on everything."
 msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
@@ -8740,6 +8740,10 @@ msgstr "向左"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Let bots use this computer"
 msgstr "允许 Bot 使用这台电脑"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Let's go!"
+msgstr ""
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx

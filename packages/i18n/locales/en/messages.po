@@ -8013,8 +8013,8 @@ msgid "Give a friend {weeks} weeks free"
 msgstr "Give a friend {weeks} weeks free"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
-msgid "Give each bot its own job, and add another when the work grows. You keep the final say on everything."
-msgstr "Give each bot its own job, and add another when the work grows. You keep the final say on everything."
+msgid "Give each bot its own job, and add another when the work grows. Every bot gets its own cloud computer, where it can use files, a browser and apps. You keep the final say on everything."
+msgstr "Give each bot its own job, and add another when the work grows. Every bot gets its own cloud computer, where it can use files, a browser and apps. You keep the final say on everything."
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -9153,6 +9153,10 @@ msgstr "Left"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Let bots use this computer"
 msgstr "Let bots use this computer"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Let's go!"
+msgstr "Let's go!"
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
