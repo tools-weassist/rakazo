@@ -53,14 +53,15 @@ export async function completeOnboarding(page: Page, testInfo?: TestInfo) {
   const survey = page.getByRole("heading", { name: "Hi, I'm Chief" });
   // Browsers that can still ask for notifications offer them before the first chat.
   const notifications = page.getByRole("heading", { name: "Before you start" });
-  await integrations.or(chief).or(survey).waitFor({ timeout: 20_000 });
+  // .first(): the survey heading contains the Chief span, so the .or() chain can match twice.
+  await integrations.or(chief).or(survey).first().waitFor({ timeout: 20_000 });
   if (await survey.isVisible().catch(() => false)) {
     await skipSignupSurvey(page);
-    await integrations.or(chief).or(notifications).waitFor({ timeout: 20_000 });
+    await integrations.or(chief).or(notifications).first().waitFor({ timeout: 20_000 });
   }
   if (await notifications.isVisible().catch(() => false)) {
     await page.getByRole("button", { name: "Maybe later", exact: true }).click();
-    await integrations.or(chief).waitFor({ timeout: 20_000 });
+    await integrations.or(chief).first().waitFor({ timeout: 20_000 });
   }
   if ((await chief.isVisible().catch(() => false)) && page.url().includes("/app")) {
     if (testInfo) {
