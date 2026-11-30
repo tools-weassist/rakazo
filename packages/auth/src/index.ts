@@ -79,6 +79,7 @@ export {
 } from "./email.js";
 export type { HomeDeletionReason } from "./home-deletion-email.js";
 export { homeDeletionEmail } from "./home-deletion-email.js";
+export { organizationInvitationSender, sendInvitationEmail } from "./invitation-email.js";
 export { modelConnectionEmail } from "./model-connection-email.js";
 export type { OidcConfig } from "./oidc.js";
 export {
@@ -257,7 +258,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
     returned: false,
   } as const;
   const auth = betterAuth({
-    appName: "Rakazo",
+    appName: "Wea",
     logger: env.logger,
     secret: env.secret,
     baseURL: env.baseURL,
@@ -522,7 +523,7 @@ export function createAuth(prisma: PrismaClient, env: AuthEnv) {
         ? [
             passkey({
               rpID: relyingParty.rpID,
-              rpName: "Rakazo",
+              rpName: "Wea",
               origin: relyingParty.origins,
             }) as BetterAuthPlugin,
           ]
