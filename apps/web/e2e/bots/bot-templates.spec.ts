@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { Routine } from "@rakazo/contracts";
+import type { BotTemplateListing, Routine } from "@rakazo/contracts";
 import { captureScreenshot, completeOnboarding, rpc, signup } from "../helpers/helpers";
 
 test("a bot template previews what it adds, then creates a bot with a paused routine", async ({
@@ -16,19 +16,22 @@ test("a bot template previews what it adds, then creates a bot with a paused rou
     .click();
   const dialog = page.getByRole("dialog", { name: "Bot templates", exact: true });
   const cards = dialog.getByTestId("bot-template-card");
-  await expect(cards).toHaveCount(4);
+  // The catalog grows with every template PR; expect exactly what the API ships, not a fixed count.
+  const listings = await rpc<BotTemplateListing[]>(page, "bots/templates", {});
+  await expect(cards).toHaveCount(listings.length);
   const briefing = dialog.getByRole("button", { name: "Morning briefing", exact: true });
   await expect(briefing).toHaveAccessibleDescription("Your day at a glance, every weekday morning");
   await expect(briefing.getByText("Needs you", { exact: true })).toBeVisible();
   await dialog.getByRole("button", { name: "Close bot templates", exact: true }).focus();
   await page.keyboard.press("Tab");
-  await expect(briefing).toBeFocused();
+  // With template categories shipped, the first stop after Close is the filter row's All chip.
+  await expect(dialog.getByRole("button", { name: "All", exact: true })).toBeFocused();
   await captureScreenshot(page, testInfo, "bot-templates");
 
   await briefing.click();
   const detail = dialog.getByTestId("bot-template-detail");
   await expect(detail.getByRole("heading", { name: "Morning briefing" })).toBeVisible();
-  await expect(detail.getByText("Needs you", { exact: true })).toBeVisible();
+  await expect(detail.getByTestId("template-what-it-does")).toBeVisible();
   await expect(detail.getByText("Skill", { exact: true })).toBeVisible();
   await expect(detail.getByText(/paused until you turn it on$/)).toBeVisible();
   await captureScreenshot(page, testInfo, "bot-template-detail");
