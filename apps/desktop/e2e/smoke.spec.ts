@@ -10,7 +10,7 @@ import { shownWindow } from "./shown-window.js";
 
 const fixture = `<!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8"><title>Rakazo desktop smoke</title></head>
+  <head><meta charset="utf-8"><title>Wea desktop smoke</title></head>
   <body><main>Desktop fixture ready</main></body>
 </html>`;
 
