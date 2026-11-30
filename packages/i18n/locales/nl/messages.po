@@ -147,6 +147,11 @@ msgstr "{0} MB"
 msgid "{0} occurrences"
 msgstr "{0} herhalingen"
 
+#. placeholder {0}: step + 1
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "{0} of {STEP_COUNT}"
+msgstr ""
+
 #. placeholder {0}: sender.name
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "{0} rollup hours"
@@ -375,6 +380,30 @@ msgstr "{days} dagen gratis, daarna {price} per jaar. Altijd opzegbaar."
 #: apps/web/src/lib/locale/relative-time.ts
 msgid "{days}d ago"
 msgstr "{days}d geleden"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, build your team"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, do you work with a VA or outsourced professional today?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, how did you hear about us?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, how many VAs are on your team?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, which best describes you?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "{first}, who do you work for right now?"
+msgstr ""
 
 #: apps/mobile/components/thread/message-bubble.tsx
 msgid "{from} messaged {to}"
@@ -1975,6 +2004,10 @@ msgstr "1 uur"
 msgid "1 space"
 msgstr "1 space"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "1 to 5"
+msgstr ""
+
 #: apps/mobile/components/integrations/integration-detail.tsx
 msgid "1 tool"
 msgstr "1 tool"
@@ -1983,18 +2016,38 @@ msgstr "1 tool"
 msgid "1 unread"
 msgstr "1 ongelezen"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "1–5"
+msgstr ""
+
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "2. Enter this code at {host}"
 msgstr "2. Voer deze code in op {host}"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "20+"
+msgstr ""
 
 #: apps/mobile/lib/inbox/inbox-swipe.ts
 #: apps/web/src/pages/shell/chat/bot-context-menu.tsx
 msgid "3 hours"
 msgstr "3 uur"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "3 quick questions to set you up with the right team of AI assistants in less than 30 seconds."
+msgstr ""
+
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "30 days"
 msgstr "30 dagen"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "6 to 20"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "6–20"
+msgstr ""
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "7 days"
@@ -2004,13 +2057,23 @@ msgstr "7 dagen"
 msgid "A {times}× more powerful computer for your bot"
 msgstr "Een {times}× krachtigere computer voor je bot"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "A bit of everything"
 msgstr "Van alles een beetje"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "A bot for each repeat task"
+msgstr ""
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "A command's output"
 msgstr "De uitvoer van een commando"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "A friend or colleague"
+msgstr ""
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -2089,6 +2152,10 @@ msgstr "Over {label}"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "About you"
 msgstr "Over jou"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "About your work"
+msgstr ""
 
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
@@ -2350,6 +2417,10 @@ msgstr "Model toevoegen"
 msgid "Add open work"
 msgstr "Open taak toevoegen"
 
+#: apps/web/src/pages/onboarding/model-step.tsx
+msgid "Add or switch models any time in Settings under Models"
+msgstr ""
+
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Add other sites"
@@ -2505,6 +2576,10 @@ msgstr "Agent uit een andere app"
 msgid "Agent messages"
 msgstr "Agentberichten"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "AI brain"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "AI brain keeper"
@@ -2619,15 +2694,15 @@ msgstr "Sta microfoontoegang toe om te dicteren."
 msgid "Allow once"
 msgstr "Een keer toestaan"
 
-#: apps/web/src/lib/calls/dictation.ts
-msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Sta Rakazo toe om Spraakherkenning en de microfoon te gebruiken in Systeeminstellingen."
-
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
 #: apps/mobile/lib/thread/thread-voice.ts
 msgid "Allow speech recognition in Settings, or connect a voice provider that transcribes."
 msgstr "Sta spraakherkenning toe in Instellingen, of koppel een spraakprovider die transcribeert."
+
+#: apps/web/src/lib/calls/dictation.ts
+msgid "Allow Wea to use Speech Recognition and the microphone in System Settings."
+msgstr ""
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -2663,6 +2738,10 @@ msgstr "Al opgeslagen"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Also on"
 msgstr "Ook op"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Also on the web and Android. See <0>Download</0> for install tips."
+msgstr ""
 
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
@@ -2704,6 +2783,10 @@ msgstr "{site} altijd openen"
 msgid "Amount"
 msgstr "Bedrag"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "An event or webinar"
+msgstr ""
+
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "An external memory service for storing and recalling context across chats."
 msgstr "Een externe geheugendienst die context over chats heen opslaat en ophaalt."
@@ -2729,6 +2812,12 @@ msgstr "Een integratietool"
 msgid "And {more} more"
 msgstr "En nog {more}"
 
+#: apps/web/src/components/WeaBrand.tsx
+#: apps/web/src/pages/DownloadPage.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Android"
+msgstr ""
+
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/mobile/lib/notifications/live-notifications.ts
 msgid "Android blocked notifications."
@@ -2738,6 +2827,10 @@ msgstr "Android heeft meldingen geblokkeerd."
 #: apps/web/src/lib/activity-list-filters.ts
 msgid "Another agent"
 msgstr "Een andere agent"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Another AI assistant"
+msgstr ""
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Another assistant"
@@ -2804,6 +2897,10 @@ msgstr "Iedereen kan bekijken. Verwijdert mensen die je hebt toegevoegd."
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Anyone with the link"
 msgstr "Iedereen met de link"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Anything else? (optional)"
+msgstr ""
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/mobile/app/(settings)/voice.tsx
@@ -3114,11 +3211,13 @@ msgid "Avatar Studio"
 msgstr "Avatarstudio"
 
 #: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/sign-in.tsx
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 #: apps/mobile/components/integrations/integration-detail.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
@@ -3127,6 +3226,7 @@ msgstr "Avatarstudio"
 #: apps/web/src/pages/auth/Auth.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 #: apps/web/src/pages/NavLinkPage.tsx
+#: apps/web/src/pages/onboarding/model-step.tsx
 #: apps/web/src/pages/plugins/AdminPluginsPage.tsx
 #: apps/web/src/pages/plugins/connector-detail.tsx
 #: apps/web/src/pages/plugins/parts.tsx
@@ -3199,8 +3299,14 @@ msgstr "Bearer"
 msgid "Bearer token"
 msgstr "Bearer-token"
 
+#: apps/web/src/pages/onboarding/notifications-step.tsx
+msgid "Before you start"
+msgstr ""
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Billing"
 msgstr "Facturatie"
@@ -3341,15 +3447,11 @@ msgstr "Botsjablonen"
 msgid "Bot's model"
 msgstr "Model van de bot"
 
-#: apps/mobile/app/(settings)/signup-survey.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Both"
-msgstr "Beide"
-
 #: apps/mobile/components/vault/vault-item-editor.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Bots"
 msgstr "Bots"
 
@@ -3391,6 +3493,7 @@ msgid "Brain label"
 msgstr "Breinlabel"
 
 #: apps/web/src/components/WeaBrand.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Breathe, the busywork is handled."
 msgstr "Adem uit, het saaie werk is geregeld."
 
@@ -3409,6 +3512,10 @@ msgstr "Brief de volgende dienst over wat klaar is, wat vastzit en wat eerst kom
 msgid "Briefs, SOPs, and reports only go to the VA or client after you approve them"
 msgstr "Briefs, SOP's en rapporten gaan pas naar de VA of de klant nadat jij ze goedkeurt"
 
+#: apps/web/src/pages/onboarding/model-step.tsx
+msgid "Bring your own AI"
+msgstr ""
+
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 msgid "Browse"
@@ -3418,6 +3525,10 @@ msgstr "Bladeren"
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Browse MCP servers"
 msgstr "MCP-servers doorzoeken"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Build your team"
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -3515,6 +3626,10 @@ msgstr "Belt…"
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "Calls"
 msgstr "Aanroepen"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Calls and reminders kept on track"
+msgstr ""
 
 #: apps/mobile/lib/thread/thread-voice.ts
 msgid "Calls need transcription"
@@ -3812,6 +3927,10 @@ msgstr "Chat met je bots vanuit andere apps."
 msgid "ChatGPT subscription"
 msgstr "ChatGPT-abonnement"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "ChatGPT, Claude, Grok Bot"
+msgstr ""
+
 #: apps/mobile/lib/bots/identity-display.ts
 #: apps/web/src/lib/bots/identity-display.ts
 #: apps/web/src/pages/shell/app-rail.tsx
@@ -3881,6 +4000,10 @@ msgstr "Controleert datums, bedragen en ontbrekende items voordat jij het naloop
 msgid "Checks in on progress and flags anything the new VA is stuck on"
 msgstr "Checkt de voortgang en markeert waar de nieuwe VA vastzit"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Chief can set one up with you"
+msgstr ""
+
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Choose"
 msgstr "Kiezen"
@@ -3931,8 +4054,8 @@ msgstr "Map kiezen"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
-msgid "Choose how to use Rakazo"
-msgstr "Kies hoe je Rakazo gebruikt"
+msgid "Choose how to use Wea"
+msgstr ""
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4020,10 +4143,30 @@ msgstr "Team voor klant en VA"
 msgid "Client and VA sync"
 msgstr "Sync tussen klant en VA"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Client coverage and hours"
+msgstr ""
+
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
 msgid "Client delegation team"
 msgstr "Team voor delegeren aan de klant"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Client inbox and calendar"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Client reports"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Client reports (EOD)"
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -4038,6 +4181,7 @@ msgstr "Klantrapporten en projectupdates worden opgesteld vanuit echt werk, niet
 #: apps/mobile/app/space-members.tsx
 #: apps/mobile/components/native/sheet-close-button.ios.tsx
 #: apps/mobile/components/native/sheet-close-button.tsx
+#: apps/web/src/components/account/open-source-licenses-dialog.tsx
 #: apps/web/src/components/ErrorBoundary.tsx
 #: apps/web/src/components/I18nBootstrap.tsx
 #: apps/web/src/components/WindowChrome.tsx
@@ -4089,6 +4233,10 @@ msgstr "MCP-servers sluiten"
 #: apps/web/src/pages/settings/SettingsOverlay.tsx
 msgid "Close memory settings"
 msgstr "Geheugeninstellingen sluiten"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Close menu"
+msgstr ""
 
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 #: apps/web/src/pages/settings/SettingsOverlay.tsx
@@ -4457,8 +4605,8 @@ msgstr "Verbind je AI"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
-msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Verbind je eigen API-sleutel bij Modellen of kies Rakazo-tegoed bij Facturatie."
+msgid "Connect your own API key in Models or choose Wea credits in Billing."
+msgstr ""
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/computers.tsx
@@ -6453,9 +6601,19 @@ msgstr "Beschrijving"
 msgid "Design"
 msgstr "Ontwerp"
 
+#: apps/web/src/components/WeaBrand.tsx
+#: apps/web/src/pages/DownloadPage.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Desktop (Windows)"
+msgstr ""
+
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Desktop app"
 msgstr "Desktopapp"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Desktop app, version {WEA_DESKTOP_VERSION}, about 136 MB. Not in the Microsoft Store."
+msgstr ""
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Desktop ID"
@@ -6645,6 +6803,18 @@ msgstr "Gesloten. Je kunt altijd opnieuw verbinden via de MCP-instellingen."
 msgid "Display name"
 msgstr "Weergavenaam"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Do you already have an AI brain, one place where your business knowledge lives (SOPs, notes, client info) that AI can use?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Do you work with a VA or outsourced professional today?"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Do you work with a VA/outsourced professional today?"
+msgstr ""
+
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Docker"
 msgstr "Docker"
@@ -6653,9 +6823,9 @@ msgstr "Docker"
 msgid "Docker limits access to your computer for added security. Using {hostLabel} lets bots work with your local files and tools."
 msgstr "Docker beperkt de toegang tot je computer voor extra veiligheid. Met {hostLabel} kunnen bots met je lokale bestanden en tools werken."
 
-#: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
-msgid "Docs"
-msgstr "Documentatie"
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Docs and folders"
+msgstr ""
 
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Document changed. Reopen to edit the latest version."
@@ -6695,6 +6865,7 @@ msgstr "Omlaag"
 msgid "Downgrade at renewal"
 msgstr "Downgraden bij verlenging"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Download"
@@ -6713,9 +6884,29 @@ msgstr "{name} downloaden"
 msgid "Download CSV"
 msgstr "CSV downloaden"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Download for Android"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Download for Windows"
+msgstr ""
+
 #: apps/web/src/components/pages/DownloadPdfButton.tsx
 msgid "Download PDF"
 msgstr "PDF downloaden"
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Download the Wea Android app"
+msgstr ""
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Download Wea"
+msgstr ""
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Download Wea for Windows"
+msgstr ""
 
 #: apps/web/src/components/DesktopUpdates.tsx
 msgid "Downloading…"
@@ -6886,6 +7077,10 @@ msgstr "Sleep, laat los of plak een afbeelding"
 msgid "Duplicate"
 msgstr "Dupliceren"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Each bot takes its part, checks in when it needs you, and comes back with finished work."
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Each day's plan is a draft you can adjust before it goes to the VA"
@@ -6964,10 +7159,19 @@ msgctxt "routine trigger"
 msgid "Email"
 msgstr "E-mail"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Email <0>tools@weassist.io</0> and we will get back to you."
+msgstr ""
+
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
 msgid "Email address"
 msgstr "E-mailadres"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Email and calendar"
+msgstr ""
 
 #: apps/mobile/lib/api/user-error.ts
 #: apps/web/src/lib/query/user-error.ts
@@ -7015,8 +7219,8 @@ msgid "Ends {day}"
 msgstr "Eindigt op {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
-msgid "Enjoying Rakazo?"
-msgstr "Bevalt Rakazo?"
+msgid "Enjoying Wea?"
+msgstr ""
 
 #: apps/mobile/lib/api/user-error.ts
 #: apps/web/src/lib/query/user-error.ts
@@ -7133,9 +7337,17 @@ msgstr "elke {n} {unit}"
 msgid "Every {n} hours at :{minute}"
 msgstr "Elke {n} uur om :{minute}"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Every action checked by you first"
+msgstr ""
+
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Every bot in this space reads these notes and keeps them up to date."
 msgstr "Alle bots in deze space lezen deze notities en houden ze bij."
+
+#: apps/web/src/pages/onboarding/model-step.tsx
+msgid "Every bot on your team uses it"
+msgstr ""
 
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
 #: apps/mobile/lib/routines/cron.ts
@@ -7295,6 +7507,10 @@ msgstr "Extra groot"
 msgid "Extra large (uses {rate}× hours)"
 msgstr "Extra groot (verbruikt {rate}× zoveel uren)"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Facebook"
+msgstr ""
+
 #: apps/mobile/components/thread/special-message-card.tsx
 #: apps/web/src/components/messages/CloudAgentCard.tsx
 msgid "failed"
@@ -7325,6 +7541,14 @@ msgstr "Mislukt."
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Failure handling"
 msgstr "Foutafhandeling"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "FAQ"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Features"
+msgstr ""
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Fields to compare (optional)"
@@ -7421,6 +7645,11 @@ msgstr "Pagina zoeken"
 msgid "Find in chat"
 msgstr "Zoeken in chat"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Finding clients"
+msgstr ""
+
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/onboarding/model-step.tsx
@@ -7493,6 +7722,10 @@ msgstr "Voltooid."
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "MCP-verbinding afronden…"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "First"
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -7613,6 +7846,10 @@ msgstr "Naar bericht"
 msgid "Focus time stays protected instead of being nibbled away"
 msgstr "Focustijd blijft beschermd in plaats van beetje bij beetje weggeknabbeld te worden"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Follow ups that never slip"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Follow-up is a review of drafts, not a hunt through old threads"
@@ -7642,6 +7879,14 @@ msgstr "Voor bureaueigenaren met meerdere VA's en klanten: dekking, SOP's, rappo
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "For agency owners: clients, VAs, coverage and retainer hours in one view"
 msgstr "Voor bureaueigenaren: klanten, VA's, dekking en retaineruren in één overzicht"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "For business owners"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "For outsourced professionals or virtual assistants"
+msgstr ""
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -7773,9 +8018,18 @@ msgstr "Backoffice om betaald te krijgen"
 msgid "Get permission to record and share the transcript with this Space."
 msgstr "Vraag toestemming om op te nemen en het transcript te delen met deze space."
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Get started"
+msgstr ""
+
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Get the mobile app"
 msgstr "De mobiele app downloaden"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Getting paid and tracking hours"
+msgstr ""
 
 #: apps/mobile/components/computers/computer-update-progress.tsx
 #: apps/web/src/components/computers/ComputerUpdateProgress.tsx
@@ -7789,10 +8043,18 @@ msgstr "Aan het voorbereiden"
 msgid "Git event"
 msgstr "Git-gebeurtenis"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "GitHub"
+msgstr ""
+
 #: apps/mobile/app/invite.tsx
 #: apps/web/src/components/spaces/InviteDialog.tsx
 msgid "Give a friend {weeks} weeks free"
 msgstr "Geef een vriend {weeks} weken gratis"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Give each bot its own job, and add another when the work grows. Every bot gets its own cloud computer, where it can use files, a browser and apps. You keep the final say on everything."
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -7831,6 +8093,18 @@ msgstr "Naar home"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Naar bot"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Google Drive"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Google or another search"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Got it"
+msgstr ""
 
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "Grant"
@@ -7897,6 +8171,24 @@ msgstr "Groepeert de concepten zodat jij een week in één keer kunt goedkeuren"
 msgid "Hand back control"
 msgstr "Controle teruggeven"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Hand Wea the jobs that eat your day: replies, scheduling, posts and follow ups."
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Handing work to my VA"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Handle more client work with less juggling. Wea drafts, tracks and reminds, and you give the final yes."
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Handoffs across time zones"
+msgstr ""
+
 #: apps/mobile/components/calls/CallCard.tsx
 #: apps/web/src/components/call/CallCard.tsx
 msgid "Hang up"
@@ -7960,6 +8252,10 @@ msgstr "Hallo {name}, {bot} hier."
 msgid "Hello, {bot} here."
 msgstr "Hallo, {bot} hier."
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Help that lets you breathe"
+msgstr ""
+
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
 msgid "Helps a business owner hand work to a VA with clear briefs and real SOPs"
@@ -7973,6 +8269,10 @@ msgstr "Helpt een bureaueigenaar meerdere VA's en klanten te runnen: dekking, SO
 #: apps/mobile/app/bot-settings.tsx
 msgid "Hi, I'm {name}."
 msgstr "Hoi, ik ben {name}."
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Hi, I'm <0>Chief</0>"
+msgstr ""
 
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
@@ -8065,11 +8365,6 @@ msgstr "Uren per computer"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How big is your team?"
-msgstr "Hoe groot is je team?"
-
-#: apps/mobile/app/(settings)/signup-survey.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How did you hear about us?"
 msgstr "Hoe heb je over ons gehoord?"
 
@@ -8078,6 +8373,15 @@ msgstr "Hoe heb je over ons gehoord?"
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 msgid "How it helps you"
 msgstr "Hoe het je helpt"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "How it works"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "How many VAs are on your team?"
+msgstr ""
 
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
@@ -8093,10 +8397,9 @@ msgstr "Hoe andere bots deze zien"
 msgid "How to check"
 msgstr "Hoe te controleren"
 
-#: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "How will you use Rakazo?"
-msgstr "Hoe ga je Rakazo gebruiken?"
+msgid "How you found Wea"
+msgstr ""
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8118,12 +8421,41 @@ msgstr "https://example.com/mcp"
 msgid "https://example.com/openapi.json"
 msgstr "https://example.com/openapi.json"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I build your team of AI assistants and keep them on track. You stay in charge."
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I run a VA agency or team"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I'm a business owner"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I'm a virtual assistant or outsourced professional"
+msgstr ""
+
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "I’m done"
 msgstr "Ik ben klaar"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I'm looking for clients"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "I'm planning to hire one"
+msgstr ""
 
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -8243,6 +8575,18 @@ msgstr "Invoer"
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "Inputs"
 msgstr "Invoer"
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Install the Windows or Android app, or use Wea in your browser."
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Install tips"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Install tips and checksums"
+msgstr ""
 
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Install update"
@@ -8381,6 +8725,11 @@ msgstr "Uitgenodigd"
 msgid "Invoice follow-up"
 msgstr "Factuuropvolging"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Invoices and money"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Invoices, payment reminders and hours per client"
@@ -8421,6 +8770,14 @@ msgstr "Het is alleen een samenvatting; het neemt nooit contact op en plaatst ni
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "It's clear what to repeat and what to drop"
 msgstr "Het is duidelijk wat je moet herhalen en wat je moet laten vallen"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "It's one organized place for how your business works, so you and your bots never have to explain things twice. Chief can set one up with you after this."
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "It's one organized place for how your business works, so you and your bots never have to explain things twice. We can set one up for you."
+msgstr ""
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -8488,6 +8845,11 @@ msgstr "Naar het nieuwste springen, nieuwe berichten"
 #: apps/web/src/pages/shell/chat/chat-context.tsx
 msgid "Jump to replied message: {excerpt}"
 msgstr "Spring naar het beantwoorde bericht: {excerpt}"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Just exploring"
+msgstr ""
 
 #: apps/mobile/lib/inbox/activity.ts
 #: apps/web/src/lib/locale/relative-time.ts
@@ -8783,6 +9145,11 @@ msgstr "Leidt het team: schrijft het wekelijkse ops-rapport van één pagina en 
 msgid "Learn from conversations"
 msgstr "Leren van gesprekken"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Learning AI skills"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Learns from your corrections so the next sort is closer to how you work"
@@ -8826,6 +9193,10 @@ msgstr "Links"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Let bots use this computer"
 msgstr "Bots deze computer laten gebruiken"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Let's go!"
+msgstr ""
 
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
@@ -8993,6 +9364,7 @@ msgstr "Spraakanbieders laden…"
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/integrations/IntegrationSetup.tsx
+#: apps/web/src/pages/onboarding/Onboarding.tsx
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
 #: apps/web/src/pages/routines/RoutineRunHistory.tsx
 #: apps/web/src/pages/settings/PeerMessagesOverlay.tsx
@@ -9058,10 +9430,22 @@ msgstr "Laag"
 msgid "Low"
 msgstr "Laag"
 
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Mac and Linux installers are coming later."
+msgstr ""
+
 #: apps/mobile/app/artifacts.tsx
 #: apps/web/src/pages/space/Artifacts.tsx
 msgid "Made by bots"
 msgstr "Gemaakt door bots"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Made for the people who keep things moving"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Main"
+msgstr ""
 
 #: apps/mobile/app/(settings)/models.tsx
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
@@ -9143,6 +9527,10 @@ msgstr "Markeren als ongelezen"
 msgid "Mark as Unread"
 msgstr "Markeren als ongelezen"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Markdown in a repo"
+msgstr ""
+
 #: apps/web/src/components/messages/markdown-copy.tsx
 msgid "Markdown table"
 msgstr "Markdown-tabel"
@@ -9153,6 +9541,11 @@ msgstr "Markdown-tabel"
 #: apps/web/src/pages/plugins/use-catalog-browse.ts
 msgid "Marketing"
 msgstr "Marketing"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Marketing and content"
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -9191,6 +9584,11 @@ msgstr "Maximaal aantal uitvoertokens"
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
 msgid "Maximum output tokens must be below the context limit."
 msgstr "Het maximale aantal uitvoertokens moet onder de contextlimiet liggen."
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+#: apps/web/src/pages/onboarding/notifications-step.tsx
+msgid "Maybe later"
+msgstr ""
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "MCP endpoint"
@@ -9586,6 +9984,10 @@ msgstr "Meer acties"
 msgid "More apps"
 msgstr "Meer apps"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "More than 20"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Morning briefing"
@@ -9896,6 +10298,7 @@ msgstr "Nieuwsbriefopsteller"
 msgid "Newsletters and notifications get counted, not dumped on you"
 msgstr "Nieuwsbrieven en meldingen worden geteld, niet over je heen gedumpt"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/mobile/app/new-group.tsx
 msgid "Next"
 msgstr "Volgende"
@@ -10216,6 +10619,11 @@ msgstr "Geen gebruik voor deze selectie."
 msgid "No website and password columns found."
 msgstr "Geen kolommen voor website en wachtwoord gevonden."
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "No, it's just me"
+msgstr ""
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
@@ -10265,14 +10673,14 @@ msgstr "Niet in {organization}. Ziet alleen deze space."
 msgid "Not in {organizationName}. They'll only see this Space."
 msgstr "Niet in {organizationName}. Ziet alleen deze space."
 
-#: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not in Rakazo's catalog"
-msgstr "Niet in de catalogus van Rakazo"
-
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
 msgid "Not in the plugin catalog"
 msgstr "Niet in de plugincatalogus"
+
+#: apps/web/src/pages/shell/bots/import-status.ts
+msgid "Not in Wea's catalog"
+msgstr ""
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
@@ -10317,18 +10725,23 @@ msgstr "Niet verzonden. Tik om opnieuw te proberen"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
-msgid "Not supported in Rakazo"
-msgstr "Niet ondersteund in Rakazo"
+msgid "Not supported in Wea"
+msgstr ""
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
-msgid "Not used by Rakazo"
-msgstr "Niet gebruikt door Rakazo"
+msgid "Not used by Wea"
+msgstr ""
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
 #: apps/web/src/pages/plugins/parts.tsx
 msgid "Not working"
 msgstr "Werkt niet"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Not yet"
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -10448,6 +10861,10 @@ msgstr "meldingen gedempt"
 msgid "Notifications silenced"
 msgstr "Meldingen gedempt"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Notion"
+msgstr ""
+
 #: apps/web/src/components/vault/VaultItemDetail.tsx
 msgid "Number"
 msgstr "Nummer"
@@ -10472,6 +10889,10 @@ msgstr "OAuth-clientgeheim (optioneel)"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "OAuth connection failed"
 msgstr "OAuth-verbinding mislukt"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Obsidian, notes, files"
+msgstr ""
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
@@ -10515,10 +10936,20 @@ msgstr "op de 1e om {time}"
 msgid "On the button"
 msgstr "Op de knop"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Onboarding new VAs"
+msgstr ""
+
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
 msgid "Onboards each new VA or backup onto a client, day by day."
 msgstr "Werkt elke nieuwe VA of backup dag voor dag in bij een klant."
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "One client"
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -10662,16 +11093,13 @@ msgstr "In volledig venster openen"
 msgid "Open link"
 msgstr "Link openen"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Open menu"
+msgstr ""
+
 #: apps/web/src/pages/shell/chat/chat-header.tsx
 msgid "Open navigation"
 msgstr "Navigatie openen"
-
-#: apps/web/src/components/pages/PublicPageShell.tsx
-#: apps/web/src/pages/auth/Invite.tsx
-#: apps/web/src/pages/auth/JoinOrganization.tsx
-#: apps/web/src/pages/SharedPage.tsx
-msgid "Open Rakazo"
-msgstr "Rakazo openen"
 
 #: apps/mobile/app/(settings)/team-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
@@ -10683,10 +11111,23 @@ msgstr "Team openen"
 msgid "Open Voice"
 msgstr "Stem openen"
 
+#: apps/web/src/components/pages/PublicPageShell.tsx
+#: apps/web/src/pages/auth/Invite.tsx
+#: apps/web/src/pages/auth/JoinOrganization.tsx
+#: apps/web/src/pages/SharedPage.tsx
+msgid "Open Wea"
+msgstr ""
+
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
 msgid "Open work"
 msgstr "Openstaand werk"
+
+#: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/(settings)/account.tsx
+#: apps/web/src/components/account/open-source-licenses-dialog.tsx
+msgid "Open-source licenses"
+msgstr ""
 
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "OpenAI API"
@@ -11011,9 +11452,7 @@ msgstr "Blijvende AI-teamgenoten die echt werk doen"
 msgid "Persona"
 msgstr "Persona"
 
-#: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/mobile/app/index.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
 msgid "Personal"
 msgstr "Persoonlijk"
 
@@ -11023,6 +11462,10 @@ msgstr "Persoonlijk"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "Phone"
 msgstr "Telefoon"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Phone app, version {WEA_ANDROID_VERSION}, direct APK."
+msgstr ""
 
 #: apps/web/src/components/call/VoiceChatCard.tsx
 msgid "Phone call"
@@ -11056,6 +11499,10 @@ msgstr "Kies een chat"
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Pick a tool to check"
 msgstr "Kies een tool om te controleren"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Pick up to 2 things you want help with first."
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -11185,6 +11632,10 @@ msgstr "Plaats een chatbericht wanneer een controle geen wijzigingen vindt. De r
 msgid "Post comment"
 msgstr "Reactie plaatsen"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Posts ready for your review"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "PR reviewer"
@@ -11290,6 +11741,10 @@ msgstr "Problemen komen op tijd bovendrijven voor de maandagmeeting, niet erna"
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Process tracker"
 msgstr "Procesvolger"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Product"
+msgstr ""
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/mobile/lib/bots/bot-template-copy.ts
@@ -11406,6 +11861,14 @@ msgstr "Haalt de cijfers en het werk samen in één korte brief"
 msgid "Put your bots to work"
 msgstr "Zet je bots aan het werk"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Question {progress} of {QUESTION_COUNT}"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Questions"
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Questions don't sit all night with no default and no owner"
@@ -11444,32 +11907,13 @@ msgstr "Selectie citeren"
 msgid "Quotes the file and line for every point, and suggests a verdict"
 msgstr "Citeert voor elk punt het bestand en de regel, en stelt een oordeel voor"
 
-#: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Rakazo"
-msgstr "Rakazo"
-
-#: apps/mobile/app/(settings)/billing.tsx
-#: apps/mobile/components/models/model-role-settings.tsx
-#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
-#: apps/web/src/pages/onboarding/use-onboarding-model.ts
-msgid "Rakazo credits"
-msgstr "Rakazo-tegoed"
-
-#: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo mag je gratis zelf hosten. Wil je het steunen, dan kunnen abonnees e-mailen naar support@rakazo.com voor hulp."
-
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared en ID's die beginnen met bot- zijn gereserveerd voor Rakazo."
+msgid "rakazo-shared and IDs starting with bot- are reserved for Wea."
+msgstr ""
 
 #: apps/mobile/app/(settings)/account.tsx
-msgid "Rate Rakazo"
-msgstr "Beoordeel Rakazo"
+msgid "Rate Wea"
+msgstr "Beoordeel Wea"
 
 #: apps/mobile/components/thread/message-row.tsx
 #: apps/web/src/pages/shell/chat/message-hover-actions.tsx
@@ -11528,8 +11972,8 @@ msgid "Recall from banks"
 msgstr "Ophalen uit banken"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
-msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Ophalen uit deze peer; opslaan in Rakazo’s eigen peers."
+msgid "Recall from this peer; save to Wea’s own peers."
+msgstr ""
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12008,6 +12452,10 @@ msgstr "Antwoorden en planningsnotities staan als concept klaar, zodat jij allee
 msgid "Replies are drafted and waiting, so catching up takes minutes"
 msgstr "Antwoorden staan als concept klaar, zodat bijwerken minuten kost"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Replies drafted in your tone"
+msgstr ""
+
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Replies to"
@@ -12022,6 +12470,18 @@ msgstr "Beantwoorden"
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Reply cancelled"
 msgstr "Antwoord geannuleerd"
+
+#. placeholder {0}: draft.thread.ts
+#: apps/mobile/components/cards/OutgoingDraftCard.tsx
+#: apps/web/src/components/messages/OutgoingDraftCard.tsx
+msgid "Replying in thread {0}"
+msgstr ""
+
+#. placeholder {0}: draft.thread.ts
+#: apps/mobile/components/cards/OutgoingDraftCard.tsx
+#: apps/web/src/components/messages/OutgoingDraftCard.tsx
+msgid "Replying in thread {0}, also posting to the channel"
+msgstr ""
 
 #: apps/web/src/pages/shell/composer/composer.tsx
 msgid "Replying to {replyName}"
@@ -12062,6 +12522,11 @@ msgstr "Verzoeken"
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Research & writing"
 msgstr "Onderzoek & schrijven"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Research and writing"
+msgstr ""
 
 #: apps/mobile/app/(settings)/team-conversation.tsx
 #: apps/mobile/components/computers/computer-maintenance-actions.tsx
@@ -12272,8 +12737,8 @@ msgstr "Terug naar postvak IN"
 
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/integrations/SlackInstallCallback.tsx
-msgid "Return to Rakazo"
-msgstr "Terug naar Rakazo"
+msgid "Return to Wea"
+msgstr ""
 
 #: apps/mobile/app/page.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
@@ -13008,6 +13473,11 @@ msgstr "Instellen voltooid"
 msgid "Setup help"
 msgstr "Installatiehulp"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Several clients"
+msgstr ""
+
 #: apps/mobile/components/bots/bot-look-picker.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
@@ -13184,6 +13654,8 @@ msgstr "Dichtheid van de zijbalk"
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/lib/models/localized-provider-hint.ts
 #: apps/web/src/pages/auth/Auth.tsx
+#: apps/web/src/pages/DownloadPage.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 #: apps/web/src/pages/plugins/manage-view.tsx
@@ -13216,9 +13688,6 @@ msgid "Sign in at <0>{0}</0>, then paste the code here."
 msgstr "Meld je aan op <0>{0}</0> en plak de code hier."
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign in to Rakazo"
-msgstr "Aanmelden bij Rakazo"
-
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Sign in to Wea"
 msgstr "Aanmelden bij Wea"
@@ -13252,8 +13721,8 @@ msgid "Sign up"
 msgstr "Registreren"
 
 #: apps/mobile/app/sign-in.tsx
-msgid "Sign up for Rakazo"
-msgstr "Registreer je voor Rakazo"
+msgid "Sign up for Wea"
+msgstr ""
 
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Sign-in cancelled. Retry in Manage MCP servers."
@@ -13343,10 +13812,15 @@ msgstr "Skills"
 #: apps/mobile/app/computer.tsx
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/components/cards/ComputerCard.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "Skip"
 msgstr "Overslaan"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Skip for now"
+msgstr ""
 
 #: apps/web/src/lib/models/localized-provider-hint.ts
 msgid "Skip or deploy key"
@@ -13356,6 +13830,10 @@ msgstr "Overslaan of deploysleutel"
 #: packages/i18n/src/meeting.ts
 msgid "Skip this meeting"
 msgstr "Deze meeting overslaan"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Skip to content"
+msgstr ""
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Skip unrelated memories"
@@ -13410,6 +13888,10 @@ msgstr "Snoozen"
 #: apps/web/src/pages/shell/sidebar/snoozed-chats.tsx
 msgid "Snoozed"
 msgstr "Gesnoozed"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "So I can pick the right bots for you."
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -13467,6 +13949,10 @@ msgstr "Er is net iets met dezelfde naam toegevoegd. Probeer het opnieuw."
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "Something you chose cannot work here. Untick it and try again."
 msgstr "Iets wat je koos werkt hier niet. Vink het uit en probeer het opnieuw."
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Somewhere else"
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -13608,6 +14094,10 @@ msgstr "Specifieke mensen"
 msgid "Speech model"
 msgstr "Spraakmodel"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Spend your day on clients and growth. Wea clears the busywork and keeps your list moving."
+msgstr ""
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/mobile/components/settings/spending-limit-row.tsx
@@ -13707,8 +14197,16 @@ msgid "Start recording"
 msgstr "Opname starten"
 
 #: apps/mobile/app/paywall.tsx
-msgid "Start using Rakazo"
-msgstr "Aan de slag met Rakazo"
+msgid "Start using Wea"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Start with one bot today and add more when you are ready."
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Start with one bot. Add more when you are ready."
+msgstr ""
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -13784,6 +14282,11 @@ msgstr "Stoppen met spreken"
 #: apps/web/src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
 msgstr "Onderwijs stoppen"
+
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-panel.tsx
+msgid "Stop the bot's current run to switch computers."
+msgstr ""
 
 #: apps/mobile/lib/api/user-error.ts
 #: apps/web/src/lib/query/user-error.ts
@@ -13895,6 +14398,8 @@ msgid "Sunday"
 msgstr "zondag"
 
 #: apps/web/src/components/WeaBrand.tsx
+#: apps/web/src/pages/DownloadPage.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Support"
 msgstr "Ondersteuning"
@@ -13905,8 +14410,8 @@ msgstr "Ondersteuning voor $25 / maand"
 
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
-msgid "Support Rakazo"
-msgstr "Steun Rakazo"
+msgid "Support Wea"
+msgstr "Steun Wea"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -13982,6 +14487,10 @@ msgstr "Tab"
 msgid "Table"
 msgstr "Tabel"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Take a breath. Wea has the list."
+msgstr ""
+
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/components/computers/ComputerCard.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
@@ -13991,6 +14500,10 @@ msgstr "Controle overnemen"
 #: apps/mobile/components/media/inline-image-attachment.tsx
 msgid "Tap to open"
 msgstr "Tik om te openen"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Tap to see"
+msgstr ""
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Target"
@@ -14089,8 +14602,8 @@ msgid "That isn't a Grok Bot export. Paste the Bot's whole reply."
 msgstr "Dat is geen Grok Bot-export. Plak het volledige antwoord van de Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
-msgid "That URL did not look like a Rakazo server"
-msgstr "Die URL leek geen Rakazo-server"
+msgid "That URL did not look like a Wea server"
+msgstr ""
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14099,6 +14612,14 @@ msgstr "Die URL mist een host"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "That voice isn't offered by this server, so it used {served} instead."
 msgstr "Deze server biedt die stem niet aan, dus is in plaats daarvan {served} gebruikt."
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "That's all for now"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "The AI assistant for outsourced professionals and business owners."
+msgstr ""
 
 #: apps/mobile/lib/bots/team-template-copy.ts
 #: apps/web/src/components/bot-templates/team-template-copy.ts
@@ -14366,8 +14887,8 @@ msgstr "Het team stopt met dezelfde vragen te stellen, omdat de antwoorden op é
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
-msgid "The transcript will be removed from Rakazo."
-msgstr "Het transcript wordt uit Rakazo verwijderd."
+msgid "The transcript will be removed from Wea."
+msgstr ""
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14393,6 +14914,10 @@ msgstr "De VA volgt een brief en een SOP, zodat er minder werk verkeerd terugkom
 #: apps/web/src/components/bot-templates/team-template-copy.ts
 msgid "The VA's own back office: clients, rates and scope, getting paid, and AI skills"
 msgstr "Het eigen backoffice van de VA: klanten, tarieven en scope, betaald worden en AI-vaardigheden"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "The Wea app. Inbox and admin triage drafts three replies and asks before sending, then Calendar keeper asks you to approve a Thursday slot."
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -14499,6 +15024,14 @@ msgstr "Het antwoord van deze bot stopte bij de weeklimiet van zijn sleutel. Je 
 msgid "This browser can't detect when you stop talking. Use Chrome, the desktop app, or hold-to-talk in the composer."
 msgstr "Deze browser kan niet detecteren wanneer je stopt met praten. Gebruik Chrome, de desktop-app of ingedrukt houden om te praten in het invoerveld."
 
+#: apps/web/src/pages/Shell.tsx
+msgid "This browser can't talk on calls by itself. Use Chrome, Edge or Safari, or connect a voice provider in Voice settings."
+msgstr ""
+
+#: apps/web/src/lib/calls/tts.ts
+msgid "This browser could not speak that reply."
+msgstr ""
+
 #: apps/web/src/lib/calls/dictation.ts
 msgid "This browser has no on-device dictation. Connect a voice provider with transcription, or use Chrome / the desktop app."
 msgstr "Deze browser heeft geen dicteerfunctie op het apparaat. Koppel een spraakaanbieder met transcriptie of gebruik Chrome / de desktop-app."
@@ -14560,8 +15093,8 @@ msgid "This draft isn't available"
 msgstr "Dit concept is niet beschikbaar"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
-msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "Deze export is nieuwer dan Rakazo kan lezen. Werk Rakazo bij en probeer het opnieuw."
+msgid "This export is newer than Wea can read. Update Wea and try again."
+msgstr ""
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is too large to import."
@@ -14581,9 +15114,17 @@ msgstr "Dit bestand is geen geldige UTF-8-tekst."
 msgid "This file is too large to import."
 msgstr "Dit bestand is te groot om te importeren."
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "This helps me size your team."
+msgstr ""
+
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This import was already used. Choose the files again."
 msgstr "Deze import is al gebruikt. Kies de bestanden opnieuw."
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "This installer is unsigned, so Windows SmartScreen may warn you. Choose More info, then Run anyway."
+msgstr ""
 
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 msgid "This invitation is no longer valid."
@@ -14592,6 +15133,10 @@ msgstr "Deze uitnodiging is niet meer geldig."
 #: apps/web/src/pages/auth/Invite.tsx
 msgid "This invite link is no longer valid."
 msgstr "Deze uitnodigingslink is niet meer geldig."
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "This is a direct APK, not yet on Google Play. You may need to allow installs from unknown apps in your phone's settings."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -14736,8 +15281,8 @@ msgstr "Deze space heeft een eigen kluis. De bots ervan bewaren en gebruiken ite
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
-msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "Deze abonnementsaanmelding is nog niet beschikbaar in Rakazo. Gebruik een implementatiegegeven of kies een andere aanbieder."
+msgid "This subscription sign-in is not available in Wea yet. Use a deployment credential or choose another provider."
+msgstr ""
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/team-template.tsx
@@ -14754,6 +15299,10 @@ msgstr "Deze week"
 #: apps/mobile/components/thread/thread-header.tsx
 msgid "Thread"
 msgstr "Thread"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Three steps to a lighter day"
+msgstr ""
 
 #: apps/mobile/lib/routines/cron.ts
 #: apps/web/src/lib/routines/cron.ts
@@ -15095,6 +15644,14 @@ msgstr "Uitzetten"
 msgid "Turn on"
 msgstr "Aanzetten"
 
+#: apps/web/src/pages/onboarding/notifications-step.tsx
+msgid "Turn on notifications"
+msgstr ""
+
+#: apps/web/src/pages/onboarding/notifications-step.tsx
+msgid "Turn on notifications so you know when a bot needs your yes, finishes a job or has a question."
+msgstr ""
+
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Turns a meeting into notes, decisions, owners, and due dates"
@@ -15356,14 +15913,14 @@ msgstr "Instructies bijwerken?"
 msgid "Update progress"
 msgstr "Updatevoortgang"
 
-#: apps/web/src/lib/integrations/meeting-calendar-connect.ts
-msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Werk Rakazo bij om je agenda te koppelen vanuit de desktop-app."
-
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
 msgid "Update required"
 msgstr "Update vereist"
+
+#: apps/web/src/lib/integrations/meeting-calendar-connect.ts
+msgid "Update Wea to connect your calendar from the desktop app."
+msgstr ""
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/lib/api/api.ts
@@ -15498,6 +16055,10 @@ msgstr "Standaardinstellingen gebruiken voor {label}"
 msgid "Use in this bot"
 msgstr "Gebruiken in deze bot"
 
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Use it in your browser, on your Windows desktop and on your Android phone. Sign in with the same account on each."
+msgstr ""
+
 #: apps/mobile/app/(settings)/memory-note.tsx
 msgid "Use latest"
 msgstr "Nieuwste gebruiken"
@@ -15523,11 +16084,6 @@ msgstr "Mijn abonnement of API-sleutel gebruiken"
 msgid "Use Protected input for passwords."
 msgstr "Gebruik Beveiligde invoer voor wachtwoorden."
 
-#: apps/mobile/app/(settings)/billing.tsx
-#: apps/web/src/components/billing/ModelCredits.tsx
-msgid "Use Rakazo credits"
-msgstr "Rakazo-tegoed gebruiken"
-
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
 msgstr "Spacestandaard gebruiken"
@@ -15535,6 +16091,11 @@ msgstr "Spacestandaard gebruiken"
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Use up to 512 letters, digits, _ or -."
 msgstr "Gebruik maximaal 512 letters, cijfers, _ of -."
+
+#: apps/mobile/app/(settings)/billing.tsx
+#: apps/web/src/components/billing/ModelCredits.tsx
+msgid "Use Wea credits"
+msgstr ""
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Use your own key"
@@ -15676,6 +16237,14 @@ msgstr "Bezig met verifiëren…"
 msgid "Version"
 msgstr "Versie"
 
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Version {WEA_ANDROID_VERSION}. Package io.weassist.wea."
+msgstr ""
+
+#: apps/web/src/pages/DownloadPage.tsx
+msgid "Version {WEA_DESKTOP_VERSION}."
+msgstr ""
+
 #: apps/mobile/app/artifact.tsx
 msgid "Versions"
 msgstr "Versies"
@@ -15793,14 +16362,57 @@ msgstr "Let op vacatures die passen bij het werk en de uren die jij écht wilt"
 msgid "Watches the topics and websites you name, and checks what changed"
 msgstr "Houdt de onderwerpen en websites die jij noemt in de gaten en controleert wat er is veranderd"
 
+#: apps/mobile/app/(settings)/ai-data-sharing.tsx
+#: apps/mobile/app/(settings)/general.tsx
+#: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/WeaBrand.tsx
+#: apps/web/src/pages/landing/LandingPage.tsx
+#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Wea"
 msgstr "Wea"
+
+#: apps/mobile/app/(settings)/billing.tsx
+#: apps/mobile/components/models/model-role-settings.tsx
+#: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
+#: apps/web/src/pages/onboarding/use-onboarding-model.ts
+msgid "Wea credits"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Wea for web, Windows and Android"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Wea gives business owners, outsourced professionals or virtual assistants teams of AI bots. They help you set up and manage your AI brain, draft, schedule and follow up, then wait for your yes."
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Wea goes where you work"
+msgstr ""
 
 #: apps/web/src/components/WeaBrand.tsx
 #: apps/web/src/pages/shell/sidebar/sidebar-footer.tsx
 msgid "Wea is a WeAssist internal pilot"
 msgstr "Wea is een interne pilot van WeAssist"
+
+#: apps/mobile/app/(settings)/account.tsx
+#: apps/mobile/app/(settings)/open-source-licenses.tsx
+#: apps/web/src/components/account/open-source-licenses-dialog.tsx
+msgid "Wea is built on Rakazo, open-source under the Apache License, Version 2.0."
+msgstr ""
+
+#: apps/mobile/lib/billing/self-hosted-support.ts
+msgid "Wea is free to self-host. If you'd like to support it, email tools@weassist.io for help."
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Web"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Web app"
+msgstr ""
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Web, desktop and mobile"
@@ -15863,6 +16475,11 @@ msgstr "Wekelijks ops-rapport"
 msgid "Weekly project updates and early warnings on blockers"
 msgstr "Wekelijkse projectupdates en vroege waarschuwingen over blokkades"
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Weekly reports on my business"
+msgstr ""
+
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Welcome back"
@@ -15870,9 +16487,8 @@ msgstr "Welkom terug"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Welcome to Rakazo"
-msgstr "Welkom bij Rakazo"
+msgid "Welcome to Wea"
+msgstr ""
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -15883,9 +16499,8 @@ msgid "What can this space use?"
 msgstr "Wat kan deze space gebruiken?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
-msgid "What do you most want Rakazo to help with?"
-msgstr "Waarmee wil je het liefst hulp van Rakazo?"
+msgid "What do you want help with first?"
+msgstr ""
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"
@@ -15904,6 +16519,10 @@ msgstr "Wat het onthoudt"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "What result will you demonstrate?"
 msgstr "Welk resultaat ga je aantonen?"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What should I call you?"
+msgstr ""
 
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
@@ -15936,9 +16555,18 @@ msgstr "Wat volgen"
 msgid "What you fill in first"
 msgstr "Wat je eerst invult"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What you need help with"
+msgstr ""
+
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "What your bots remember between chats."
 msgstr "Wat je bots onthouden tussen chats."
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What's an AI brain?"
+msgstr ""
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/routines/RoutineList.tsx
@@ -15979,6 +16607,14 @@ msgstr "Wanneer uitvoeren"
 msgid "When to use"
 msgstr "Wanneer gebruiken"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Where did you hear about us?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Where does your business knowledge live?"
+msgstr ""
+
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Where should bots run?"
 msgstr "Waar moeten bots draaien?"
@@ -15986,6 +16622,11 @@ msgstr "Waar moeten bots draaien?"
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Where your bots pay from."
 msgstr "Waarmee je bots betalen."
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Which best describes you?"
+msgstr ""
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Which Bot?"
@@ -16007,6 +16648,19 @@ msgstr "Wie het kan starten"
 #: apps/mobile/app/page-share.tsx
 msgid "Who can view"
 msgstr "Wie kan kijken"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Who do you work for right now?"
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Wikis and pages"
+msgstr ""
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Windows"
+msgstr ""
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "Withdraw"
@@ -16030,11 +16684,6 @@ msgstr "Weer terug"
 msgid "Won't do"
 msgstr "Wordt niet gedaan"
 
-#: apps/mobile/app/(settings)/signup-survey.tsx
-#: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Work"
-msgstr "Werk"
-
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Work comes back closer to what you meant the first time"
@@ -16044,6 +16693,10 @@ msgstr "Werk komt dichter bij wat jij de eerste keer bedoelde terug"
 #: apps/web/src/components/bot-templates/team-template-copy.ts
 msgid "Work keeps moving overnight without a long, hand-written handoff"
 msgstr "Werk blijft 's nachts bewegen zonder een lange, met de hand geschreven overdracht"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Work with Wea like a calm, capable team"
+msgstr ""
 
 #: apps/mobile/components/bots/bot-avatar.tsx
 #: apps/mobile/components/inbox/inbox-activity.tsx
@@ -16066,6 +16719,10 @@ msgstr "Werkinstructies"
 #: apps/web/src/pages/shell/chat/transcript.tsx
 msgid "Working…"
 msgstr "Bezig…"
+
+#: apps/web/src/pages/landing/LandingPage.tsx
+msgid "Works in any modern browser"
+msgstr ""
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
@@ -16134,6 +16791,11 @@ msgstr "Schrijft de overdrachten en de vragenwachtrij over het tijdsverschil hee
 msgid "Writes weekly project updates and flags blockers early."
 msgstr "Schrijft wekelijkse projectupdates en markeert blokkades vroeg."
 
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Writing SOPs"
+msgstr ""
+
 #: apps/web/src/lib/billing/billing.ts
 msgid "year"
 msgstr "jaar"
@@ -16145,6 +16807,31 @@ msgstr "Jaarlijks"
 #: apps/mobile/app/paywall.tsx
 msgid "Yearly −{percent}%"
 msgstr "Jaarlijks −{percent}%"
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Yes, in another AI assistant (ChatGPT, Claude, Grok Bot…)"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Yes, in GitHub"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Yes, in Google Drive"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Yes, in Notion"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Yes, one or more"
+msgstr ""
+
+#: apps/mobile/app/(settings)/signup-survey.tsx
+msgid "Yes, somewhere else (Obsidian, notes, files)"
+msgstr ""
 
 #: apps/mobile/components/thread/time-separator.tsx
 #: apps/web/src/pages/shell/chat/chat-context.tsx
@@ -16443,6 +17130,14 @@ msgstr "Alles staat klaar"
 msgid "Your account"
 msgstr "Je account"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Your AI brain: SOPs, notes and client info your bots can learn from."
+msgstr ""
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Your AI knowledge"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Your Anthropic"
@@ -16461,6 +17156,10 @@ msgstr "Je bot"
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 msgid "Your bot will be removed from upcoming meetings on this calendar."
 msgstr "Je bot wordt verwijderd uit komende meetings in deze agenda."
+
+#: apps/web/src/pages/onboarding/model-step.tsx
+msgid "Your bots think with the AI you already use."
+msgstr ""
 
 #: apps/mobile/lib/bots/bot-template-copy.ts
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
@@ -16484,6 +17183,10 @@ msgstr "Je kaart wordt vandaag belast met het naar rato berekende verschil."
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your card was not charged"
 msgstr "Je kaart is niet belast"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Your chats are private. Nothing is sent or shared without your yes."
+msgstr ""
 
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/pages/Shell.tsx
@@ -16527,9 +17230,17 @@ msgstr "Jouw e-mailadres"
 msgid "Your existing bot joins the team"
 msgstr "Je bestaande bot sluit zich bij het team aan"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Your first name"
+msgstr ""
+
 #: apps/mobile/app/paywall.tsx
 msgid "Your free trial has started"
 msgstr "Je gratis proefperiode is begonnen"
+
+#: apps/web/src/pages/onboarding/model-step.tsx
+msgid "Your key is stored encrypted"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -16584,6 +17295,10 @@ msgstr "Je opnamen en de tekst die je afspeelt worden verstuurd voor transcripti
 msgid "Your recordings are sent for transcription, and text you play is sent to generate speech."
 msgstr "Je opnamen worden verstuurd voor transcriptie en de tekst die je afspeelt wordt verstuurd om spraak te genereren."
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "Your role"
+msgstr ""
+
 #: apps/mobile/components/inbox/inbox-error-state.tsx
 msgid "Your session expired"
 msgstr "Je sessie is verlopen"
@@ -16633,6 +17348,10 @@ msgstr "Je spraakaanbieder heeft de sleutel geweigerd."
 #: apps/web/src/components/bot-templates/bot-template-copy.ts
 msgid "Your voice stays consistent across channels"
 msgstr "Jouw stem blijft consistent over alle kanalen"
+
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "YouTube"
+msgstr ""
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx

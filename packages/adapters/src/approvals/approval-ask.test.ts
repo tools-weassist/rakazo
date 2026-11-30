@@ -75,6 +75,66 @@ describe("buildApprovalAskBlock", () => {
     ).not.toHaveProperty("outgoingDraft");
   });
 
+  it("keeps the Slack draft card for a thread reply, and falls back when an extra argument appears", () => {
+    const args = { channel: "#general", text: "Review the report" };
+    const options = {
+      allowOutgoingDraft: true,
+      outgoingDraft: {
+        kind: "message" as const,
+        source: "Slack",
+        keys: { to: "channel", body: "text" },
+        threadKeys: { ts: "thread_ts", broadcast: "reply_broadcast" },
+      },
+    };
+    expect(
+      buildApprovalAskBlock(
+        "effect",
+        "SLACK_SEND_MESSAGE",
+        { ...args, thread_ts: "1710000000.123456" },
+        [],
+        options,
+      ),
+    ).toMatchObject({
+      outgoingDraft: {
+        values: { kind: "message", to: "#general", body: "Review the report" },
+        thread: { ts: "1710000000.123456" },
+      },
+      actions: [
+        { id: "allow", label: "Send" },
+        { id: "deny", label: "Discard" },
+      ],
+    });
+    expect(
+      buildApprovalAskBlock(
+        "effect",
+        "SLACK_SEND_MESSAGE",
+        { ...args, thread_ts: "1710000000.123456", reply_broadcast: true },
+        [],
+        options,
+      ),
+    ).toMatchObject({
+      outgoingDraft: { thread: { ts: "1710000000.123456", broadcast: true } },
+    });
+    expect(
+      buildApprovalAskBlock(
+        "effect",
+        "SLACK_SEND_MESSAGE",
+        { ...args, thread_ts: "1710000000.123456", attachment: "example-file" },
+        [],
+        options,
+      ),
+    ).not.toHaveProperty("outgoingDraft");
+    expect(
+      buildApprovalAskBlock(
+        "effect",
+        "SLACK_SEND_MESSAGE",
+        { ...args, reply_broadcast: true },
+        [],
+        options,
+      ),
+    ).not.toHaveProperty("outgoingDraft");
+  });
+
   it("keeps the redacted checker warning on the draft card", () => {
     const block = buildApprovalAskBlock(
       "effect",
@@ -188,6 +248,44 @@ describe("buildApprovalAskBlock", () => {
     });
     if (block.kind !== "ask") throw new Error("expected ask block");
     expect(block.detail).toContain("stay separate from other spaces");
+  });
+
+  it("asks to create an invite with only create or cancel", () => {
+    const block = buildApprovalAskBlock(
+      "effect-1",
+      "invite_member",
+      { email: "ana@example.com" },
+      [],
+    );
+
+    expect(block).toMatchObject({
+      kind: "ask",
+      text: "Invite ana@example.com to your organization?",
+      actions: [
+        { id: "allow", label: "Create invite", outcome: "created" },
+        { id: "deny", label: "Cancel", outcome: "cancelled" },
+      ],
+    });
+    if (block.kind !== "ask") throw new Error("expected ask block");
+    expect(block.actions?.map((action) => action.id)).not.toContain("always");
+    expect(block.detail).toContain(
+      "Sends ana@example.com an invite by email when email is on. Otherwise you get a link to send.",
+    );
+    expect(block.detail).not.toContain("pending");
+  });
+
+  it("warns before approval that the invite cancels a pending one, without listing the flag", () => {
+    const block = buildApprovalAskBlock(
+      "effect-1",
+      "invite_member",
+      { email: "ana@example.com", replaces_pending_invite: true },
+      [],
+    );
+    if (block.kind !== "ask") throw new Error("expected ask block");
+    expect(block.detail).toContain(
+      "This address already has a pending invite. Approving cancels the earlier invite link for this address.",
+    );
+    expect(block.detail).not.toMatch(/replaces/i);
   });
 });
 

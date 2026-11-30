@@ -16,12 +16,14 @@ export function organizationInvitationEmail(
   return message(
     to,
     locale,
-    say("{inviter} invited you to {organization} on Rakazo", values),
+    say("{inviter} invited you to {organization} on Wea", values),
     <>
-      <Text>{say("{inviter} invited you to join {organization} on Rakazo.", values)}</Text>
+      <Text>{say("{inviter} invited you to join {organization} on Wea.", values)}</Text>
       <Button href={invitation.url}>{say("Join {organization}", values)}</Button>
       <FinePrint>
-        {say("This invitation expires in 7 days. Sign in with this email address to accept it.")}
+        {say(
+          "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.",
+        )}
       </FinePrint>
     </>,
   );
@@ -41,9 +43,9 @@ export function spaceInvitationEmail(
   return message(
     to,
     locale,
-    say("{inviter} invited you to {space} on Rakazo", values),
+    say("{inviter} invited you to {space} on Wea", values),
     <>
-      <Text>{say("{inviter} invited you to join {space} on Rakazo.", values)}</Text>
+      <Text>{say("{inviter} invited you to join {space} on Wea.", values)}</Text>
       <Button href={invitation.url}>{say("Join {space}", values)}</Button>
       <FinePrint>{say("This invitation expires in 7 days.")}</FinePrint>
     </>,
