@@ -7,7 +7,11 @@ import {
   signup,
 } from "../helpers/helpers";
 
-test("asks for a GitHub star after a few messages", async ({ page }, testInfo) => {
+// Wea ships SHOW_UPSTREAM_STAR_PROMPT=false: sending messages never counts toward, or shows,
+// the upstream repository's star prompt, even past the old five-message threshold.
+test("never asks for a GitHub star, even past the upstream threshold", async ({
+  page,
+}, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await signup(page, `star-prompt-${Date.now()}@rakazo.test`, "password12", "Sample");
   await completeOnboarding(page);
@@ -17,22 +21,21 @@ test("asks for a GitHub star after a few messages", async ({ page }, testInfo) =
   const composer = page.getByRole("combobox", { name: /Message/ });
   await composer.fill("What should I work on today?");
   await composer.press("Enter");
+  await expect(
+    page.getByTestId("transcript").getByText("What should I work on today?", { exact: true }),
+  ).toBeVisible();
 
   const prompt = page.getByRole("complementary", { name: "Star on GitHub" });
-  await expect(prompt).toBeVisible();
-  await expect(prompt.getByRole("link", { name: "Star on GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/elie222/rakazo",
-  );
-  await captureScreenshot(page, testInfo, "github-star-prompt");
+  await expect(prompt).toHaveCount(0);
+  // The flag gates the counter too: a sent message must not advance the upstream count.
+  expect(await page.evaluate(() => localStorage.getItem("rakazo.githubStarPrompt.sent"))).toBe("5");
+  await captureScreenshot(page, testInfo, "github-star-prompt-absent");
 
-  await prompt.getByRole("button", { name: "Not now" }).click();
-  await expect(prompt).toBeHidden();
   await page.reload();
   await composer.fill("And tomorrow?");
   await composer.press("Enter");
   await expect(
     page.getByTestId("transcript").getByText("And tomorrow?", { exact: true }),
   ).toBeVisible();
-  await expect(prompt).toBeHidden();
+  await expect(prompt).toHaveCount(0);
 });

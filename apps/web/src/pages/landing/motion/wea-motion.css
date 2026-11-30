@@ -324,7 +324,9 @@
   .dv{margin-top:40px}
   .dv-tabs{margin-bottom:24px}
   .dv-stage{aspect-ratio:auto}
-  .dv-dev{left:50%;right:auto;top:0;width:100%;translate:-50% 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s var(--wm-gentle),transform .55s var(--wm-land),visibility 0s .45s}
+  /* Center with auto margins, not left:50% + translate: the CSS minifier drops the translate
+     when the same rule sets transform, which pushed the frames past the viewport on phones. */
+  .dv-dev{left:0;right:0;top:0;width:100%;margin-inline:auto;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s var(--wm-gentle),transform .55s var(--wm-land),visibility 0s .45s}
   .dv-dev.is-active{position:relative;opacity:1;visibility:visible;transform:none;transition-delay:0s}
   .dv-laptop{width:88%}.dv-win{width:100%}.dv-phone{width:58%}
   .dv-float{animation:none}
