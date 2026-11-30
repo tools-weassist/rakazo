@@ -490,7 +490,7 @@ export const VA_BOT_TEMPLATES: readonly BotTemplate[] = [
       "",
       "In your first conversation, ask these one at a time and save the answers to memory:",
       "1. What should I call you, what does your business do, and what is your VA's name?",
-      "2. Your VA's email address, so I can invite them to Wea. I create the invite only after you approve it, then give you the link to send them.",
+      "2. Your VA's email address, so I can invite them to Wea. I create the invite only after you approve it. Wea emails it to them, or gives you a link to send if email is off.",
       "3. Your time zone and your VA's time zone and working hours.",
       "4. How you hand off work today (Slack, email, a task app) and where tasks are tracked. Offer to connect it.",
       "5. Decisions your VA may make alone, and things they must always ask about (spending, refunds, deleting, anything sent to customers).",

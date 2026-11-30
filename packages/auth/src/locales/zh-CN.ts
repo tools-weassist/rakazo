@@ -69,8 +69,8 @@ export const ZH_CN_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter} 邀请你加入 Wea 上的 {organization}。",
   "Join {organization}": "加入 {organization}",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "此邀请将在 7 天后过期。请使用此邮箱地址登录以接受邀请。",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "此邀请将在 7 天后过期。请使用此邮箱地址登录或创建账户以接受邀请。",
   "{inviter} invited you to {space} on Wea": "{inviter} 邀请你加入 Wea 上的 {space}",
   "{inviter} invited you to join {space} on Wea.": "{inviter} 邀请你加入 Wea 上的 {space}。",
   "Join {space}": "加入 {space}",

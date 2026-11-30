@@ -106,9 +106,15 @@
 .wo-start:hover {
   background: var(--wo-btn-hover);
 }
-.wo-skip {
-  margin-top: 0;
-  padding: 8px 12px;
+/* Skip sits just under Let's go!, with a 44px tap target. */
+.wo-link.wo-skip {
+  margin-top: 16px;
+  padding: 10px 12px;
+  line-height: 24px;
+}
+/* The hello and name screens start their content at the same height. */
+.wo-step-top {
+  padding-top: 40px;
 }
 .wo-cta {
   display: block;

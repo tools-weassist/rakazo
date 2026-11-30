@@ -268,10 +268,24 @@ describe("email languages", () => {
     const english = await spaceInvitationEmail("guest@example.test", invitation);
     expect(english.subject).toBe("Ana invited you to Clients on Wea");
     expect(english.text).toContain("This invitation expires in 7 days.");
-    expect(english.text).not.toContain("Sign in with this email address");
+    expect(english.text).not.toContain("with this email address");
     const turkish = await spaceInvitationEmail("guest@example.test", invitation, "tr");
     expect(turkish.subject).toBe("Ana sizi Wea'da Clients alanına davet etti");
     expect(turkish.text).not.toContain("kuruluş");
+  });
+
+  it("tells an organization invitee they can sign in or create an account", async () => {
+    const invitation = {
+      organizationName: "Acme",
+      inviterName: "Sam",
+      url: "https://example.test/i",
+    };
+    const english = await organizationInvitationEmail("guest@example.test", invitation);
+    expect(english.text).toContain(
+      "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.",
+    );
+    const spanish = await organizationInvitationEmail("guest@example.test", invitation, "es");
+    expect(spanish.text).toContain("Inicia sesión o crea una cuenta");
   });
 
   it.each(Object.entries(CATALOGS))(

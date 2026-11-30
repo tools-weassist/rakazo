@@ -16067,6 +16067,10 @@ msgstr "यह क्या याद रखता है"
 msgid "What result will you demonstrate?"
 msgstr "आप कौन-सा परिणाम दिखाकर बताएंगे?"
 
+#: apps/web/src/components/account/SignupSurvey.tsx
+msgid "What should I call you?"
+msgstr ""
+
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "हर बार चलने पर इस रूटीन को क्या करना चाहिए?"
@@ -16728,7 +16732,7 @@ msgid "Your card was not charged"
 msgstr "आपके कार्ड से शुल्क नहीं लिया गया"
 
 #: apps/web/src/components/account/SignupSurvey.tsx
-msgid "Your chats are private. Nothing is sent or shared without your yes. What should I call you?"
+msgid "Your chats are private. Nothing is sent or shared without your yes."
 msgstr ""
 
 #: apps/mobile/app/computer.tsx
