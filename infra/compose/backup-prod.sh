@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# watch: check-host.sh (rakazo-host-check.timer, every 5 min) fails when no verified backup finished in 36 hours; a failed run also fires rakazo-backup-alert.service (OnFailure)
 set -euo pipefail
 umask 077
 
@@ -303,7 +304,7 @@ while read -r dir; do
   fi
 done < <(snapshots)
 
-echo "Verified Rakazo backup written to ${SNAPSHOT_DIR}"
+echo "Verified Wea backup written to ${SNAPSHOT_DIR}"
 
 # Optional off-site copy through any rclone remote (S3-compatible storage, SFTP, ...), configured
 # with rclone's own settings. A failure here keeps the verified local snapshot but fails the run.

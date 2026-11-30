@@ -33,13 +33,35 @@ export async function rpc<T>(page: Page, procedure: string, body: unknown): Prom
   return parsed.json as T;
 }
 
+/** Skips Wea's onboarding questions, waiting for the save so a reload does not ask again. */
+export async function skipSignupSurvey(page: Page) {
+  const hello = page.getByRole("heading", { name: "Hi, I'm Chief" });
+  await expect(hello).toBeVisible();
+  const saved = page.waitForResponse("**/rpc/onboarding/signupSurvey");
+  await page.getByRole("button", { name: "Skip for now", exact: true }).click();
+  await saved;
+  await expect(hello).toHaveCount(0);
+}
+
 export async function completeOnboarding(page: Page, testInfo?: TestInfo) {
   await page.waitForURL(/\/(onboarding|app)/, { timeout: 20_000 });
   // Optional Server integrations step (needsSetup). Skip when shown, then the
   // first bot is created automatically — land in Chief's chat with no form.
   const integrations = page.getByRole("heading", { name: "Server integrations", exact: true });
   const chief = page.getByText("Chief").first();
-  await integrations.or(chief).waitFor({ timeout: 20_000 });
+  // Every new account is asked Wea's onboarding questions; skipping keeps the usual first chat.
+  const survey = page.getByRole("heading", { name: "Hi, I'm Chief" });
+  // Browsers that can still ask for notifications offer them before the first chat.
+  const notifications = page.getByRole("heading", { name: "Before you start" });
+  await integrations.or(chief).or(survey).waitFor({ timeout: 20_000 });
+  if (await survey.isVisible().catch(() => false)) {
+    await skipSignupSurvey(page);
+    await integrations.or(chief).or(notifications).waitFor({ timeout: 20_000 });
+  }
+  if (await notifications.isVisible().catch(() => false)) {
+    await page.getByRole("button", { name: "Maybe later", exact: true }).click();
+    await integrations.or(chief).waitFor({ timeout: 20_000 });
+  }
   if ((await chief.isVisible().catch(() => false)) && page.url().includes("/app")) {
     if (testInfo) {
       await captureScreenshot(page, testInfo, "03-create-first-bot");

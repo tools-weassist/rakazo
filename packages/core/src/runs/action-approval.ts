@@ -96,6 +96,8 @@ const APPROVAL_REQUIRED_BUILTIN_TOOLS = new Set([
 const EXPLICIT_APPROVAL_BUILTIN_TOOLS = new Set([
   // Permanent: the owner sees the exact address before it is theirs for good.
   "claim_email_address",
+  // Creates an invite link to the organization; the owner checks the address every time.
+  "invite_member",
   "respond_agent_connection",
   "set_child_instructions",
 ]);
@@ -224,6 +226,31 @@ function innerToolSlugs(args: unknown): string[] {
 /** Security-boundary changes cannot be auto-reviewed or permanently allowed. */
 export function toolRequiresExplicitApproval(toolName: string): boolean {
   return EXPLICIT_APPROVAL_BUILTIN_TOOLS.has(toolName);
+}
+
+/**
+ * Slack or email sends a person must approve in Ask and Auto. Never ask still runs them, the same
+ * way it runs other human-required actions (purchases, explicit approvals) on the owner's own run.
+ */
+export function outgoingSendRequiresHumanApproval(toolName: string): boolean {
+  if (toolName === "send_email") return true;
+  const kind = connectorKindFromToolName(toolName);
+  const name = toolName.toLowerCase();
+  const slack = kind === "slack" || name.startsWith("slack_") || name.startsWith("slack-");
+  if (slack) {
+    if (/(^|[_-])(send|reply)([_-]|$)/i.test(name)) return true;
+    return (
+      /(^|[_-])post([_-]|$)/i.test(name) &&
+      /message|chat|thread|channel|ephemeral|broadcast/i.test(name)
+    );
+  }
+  const email =
+    EMAIL_CONNECTOR_SLUGS.has(kind) || /^(gmail|outlook|microsoft_outlook)([_-]|$)/i.test(name);
+  if (!email) return false;
+  return (
+    /(^|[_-])(send|reply|forward)([_-]|$)/i.test(name) ||
+    /send.*mail|gmail_send|outlook_send/i.test(name)
+  );
 }
 
 /**
@@ -765,6 +792,8 @@ export function planActionGate(input: {
   mandatory?: boolean;
   /** Never ask refuses it: the owner did not start this run, or outside content entered it. */
   steerable?: boolean;
+  /** Asks a person even in Never ask (a block or a steerable call still refuses it first). */
+  askInNeverAsk?: boolean;
   consequential: boolean;
   /**
    * A call outside content may have steered (a connector read, a memory or skill save, a routine
@@ -779,7 +808,9 @@ export function planActionGate(input: {
   purchase?: boolean;
 }): "ask" | "allow" | "judge" | "deny" {
   if (input.resolved.decision === "deny") return "deny";
-  if (input.mode === "never") return input.steerable ? "deny" : "allow";
+  if (input.mode === "never") {
+    return input.steerable ? "deny" : input.askInNeverAsk ? "ask" : "allow";
+  }
   if (input.purchase || input.mandatory) return "ask";
   if (input.resolved.decision === "ask") return "ask";
   const review = input.mode === "auto" && input.checkerConfigured ? "judge" : "ask";
