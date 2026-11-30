@@ -2656,7 +2656,7 @@ msgstr "อนุญาตการจดจำเสียงพูดในก
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Wea to use Speech Recognition and the microphone in System Settings."
-msgstr ""
+msgstr "อนุญาตให้ Wea ใช้การจดจำเสียงพูดและไมโครโฟนในการตั้งค่าระบบ"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -4009,7 +4009,7 @@ msgstr "เลือกโฟลเดอร์"
 #: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Wea"
-msgstr ""
+msgstr "เลือกวิธีใช้งาน Wea"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4560,7 +4560,7 @@ msgstr "เชื่อมต่อ AI"
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Connect your own API key in Models or choose Wea credits in Billing."
-msgstr ""
+msgstr "เชื่อมต่อ API key ของคุณในหน้าโมเดล หรือเลือกเครดิต Wea ในหน้าการเรียกเก็บเงิน"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/computers.tsx
@@ -7174,7 +7174,7 @@ msgstr "สิ้นสุด {day}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Enjoying Wea?"
-msgstr ""
+msgstr "ชอบ Wea ไหม"
 
 #: apps/mobile/lib/api/user-error.ts
 #: apps/web/src/lib/query/user-error.ts
@@ -10634,7 +10634,7 @@ msgstr "ไม่อยู่ในแคตตาล็อกปลั๊กอ
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Wea's catalog"
-msgstr ""
+msgstr "ไม่อยู่ในแคตตาล็อกของ Wea"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
@@ -10680,11 +10680,11 @@ msgstr "ส่งไม่สำเร็จ แตะเพื่อลอง�
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Wea"
-msgstr ""
+msgstr "Wea ไม่รองรับ"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Not used by Wea"
-msgstr ""
+msgstr "Wea ไม่ใช้ส่วนนี้"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
@@ -11070,7 +11070,7 @@ msgstr "เปิดโหมดเสียง"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open Wea"
-msgstr ""
+msgstr "เปิด Wea"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
@@ -11863,7 +11863,7 @@ msgstr "อ้างไฟล์และบรรทัดทุกประเ
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Wea."
-msgstr ""
+msgstr "rakazo-shared และ ID ที่ขึ้นต้นด้วย bot- สงวนไว้สำหรับ Wea"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Wea"
@@ -11927,7 +11927,7 @@ msgstr "เรียกคืนจากแบงก์"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to Wea’s own peers."
-msgstr ""
+msgstr "เรียกคืนจากเพียร์นี้ บันทึกไปยังเพียร์ของ Wea เอง"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12692,7 +12692,7 @@ msgstr "กลับไปที่กล่องจดหมาย"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/integrations/SlackInstallCallback.tsx
 msgid "Return to Wea"
-msgstr ""
+msgstr "กลับไปที่ Wea"
 
 #: apps/mobile/app/page.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
@@ -13676,7 +13676,7 @@ msgstr "สมัครใช้งาน"
 
 #: apps/mobile/app/sign-in.tsx
 msgid "Sign up for Wea"
-msgstr ""
+msgstr "สมัครใช้งาน Wea"
 
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Sign-in cancelled. Retry in Manage MCP servers."
@@ -14152,7 +14152,7 @@ msgstr "เริ่มบันทึก"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Start using Wea"
-msgstr ""
+msgstr "เริ่มใช้ Wea"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Start with one bot today and add more when you are ready."
@@ -14557,7 +14557,7 @@ msgstr "นี่ไม่ใช่ไฟล์ส่งออกของ Grok 
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Wea server"
-msgstr ""
+msgstr "URL นี้ดูเหมือนไม่ใช่เซิร์ฟเวอร์ Wea"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14842,7 +14842,7 @@ msgstr "ทีมเลิกถามคำถามเดิม เพรา�
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "The transcript will be removed from Wea."
-msgstr ""
+msgstr "ระบบจะนำบทถอดเสียงออกจาก Wea"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -15048,7 +15048,7 @@ msgstr "ฉบับร่างนี้ไม่พร้อมใช้งา
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is newer than Wea can read. Update Wea and try again."
-msgstr ""
+msgstr "ไฟล์ส่งออกนี้ใหม่เกินกว่า Wea จะอ่านได้ ให้อัปเดต Wea แล้วลองอีกครั้ง"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is too large to import."
@@ -15236,7 +15236,7 @@ msgstr "สเปซนี้มีห้องนิรภัยเฉพาะ
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "This subscription sign-in is not available in Wea yet. Use a deployment credential or choose another provider."
-msgstr ""
+msgstr "การเข้าสู่ระบบด้วยการสมัครใช้งานนี้ยังไม่พร้อมใช้งานใน Wea ให้ใช้ข้อมูลรับรองสำหรับ deployment หรือเลือกผู้ให้บริการอื่น"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/team-template.tsx
@@ -15874,7 +15874,7 @@ msgstr "ต้องอัปเดต"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
 msgid "Update Wea to connect your calendar from the desktop app."
-msgstr ""
+msgstr "อัปเดต Wea เพื่อเชื่อมต่อปฏิทินจากแอปเดสก์ท็อป"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/lib/api/api.ts
@@ -16049,7 +16049,7 @@ msgstr "ใช้ตัวอักษร ตัวเลข _ หรือ - �
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use Wea credits"
-msgstr ""
+msgstr "ใช้เครดิต Wea"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Use your own key"
@@ -16331,7 +16331,7 @@ msgstr "Wea"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Wea credits"
-msgstr ""
+msgstr "เครดิต Wea"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Wea for web, Windows and Android"
@@ -16442,7 +16442,7 @@ msgstr "ยินดีต้อนรับกลับ"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 msgid "Welcome to Wea"
-msgstr ""
+msgstr "ยินดีต้อนรับสู่ Wea"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"

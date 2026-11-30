@@ -2662,7 +2662,7 @@ msgstr "请在设置中允许语音识别，或连接支持转写的语音服务
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Wea to use Speech Recognition and the microphone in System Settings."
-msgstr ""
+msgstr "请在系统设置中允许 Wea 使用语音识别和麦克风。"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Allow writing"
@@ -4015,7 +4015,7 @@ msgstr "选择文件夹"
 #: apps/web/src/components/billing/ModelCredits.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Wea"
-msgstr ""
+msgstr "选择如何使用 Wea"
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4566,7 +4566,7 @@ msgstr "连接你的 AI"
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Connect your own API key in Models or choose Wea credits in Billing."
-msgstr ""
+msgstr "请在“模型”中连接你自己的 API 密钥，或在“账单”中选择 Wea 额度。"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/computers.tsx
@@ -7180,7 +7180,7 @@ msgstr "将于 {day} 结束"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Enjoying Wea?"
-msgstr ""
+msgstr "喜欢 Wea 吗？"
 
 #: apps/mobile/lib/api/user-error.ts
 #: apps/web/src/lib/query/user-error.ts
@@ -10640,7 +10640,7 @@ msgstr "不在插件目录中"
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Wea's catalog"
-msgstr ""
+msgstr "不在 Wea 目录中"
 
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/mobile/lib/auth/passkey.ts
@@ -10686,11 +10686,11 @@ msgstr "未发送。轻点重试"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Wea"
-msgstr ""
+msgstr "Wea 不支持"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Not used by Wea"
-msgstr ""
+msgstr "Wea 不使用"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/components/integrations/McpServerHealthLine.tsx
@@ -11076,7 +11076,7 @@ msgstr "打开语音设置"
 #: apps/web/src/pages/auth/JoinOrganization.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open Wea"
-msgstr ""
+msgstr "打开 Wea"
 
 #: apps/mobile/components/bots/bot-context-cards.tsx
 #: apps/web/src/pages/space/ScratchpadSection.tsx
@@ -11869,7 +11869,7 @@ msgstr "每一点都引用文件和行号，并建议一个结论"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Wea."
-msgstr ""
+msgstr "rakazo-shared 和以 bot- 开头的 ID 保留给 Wea 使用。"
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Wea"
@@ -11933,7 +11933,7 @@ msgstr "从记忆库读取"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to Wea’s own peers."
-msgstr ""
+msgstr "从此 peer 读取；保存到 Wea 自己的 peer。"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12698,7 +12698,7 @@ msgstr "返回收件箱"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 #: apps/web/src/pages/integrations/SlackInstallCallback.tsx
 msgid "Return to Wea"
-msgstr ""
+msgstr "返回 Wea"
 
 #: apps/mobile/app/page.tsx
 #: apps/web/src/components/pages/PageViewHost.tsx
@@ -13682,7 +13682,7 @@ msgstr "注册"
 
 #: apps/mobile/app/sign-in.tsx
 msgid "Sign up for Wea"
-msgstr ""
+msgstr "注册 Wea"
 
 #: apps/web/src/pages/plugins/PluginsOverlay.tsx
 msgid "Sign-in cancelled. Retry in Manage MCP servers."
@@ -14158,7 +14158,7 @@ msgstr "开始录制"
 
 #: apps/mobile/app/paywall.tsx
 msgid "Start using Wea"
-msgstr ""
+msgstr "开始使用 Wea"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Start with one bot today and add more when you are ready."
@@ -14563,7 +14563,7 @@ msgstr "这不是 Grok Bot 的导出内容。请粘贴该 Bot 的完整回复。
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Wea server"
-msgstr ""
+msgstr "该地址看起来不是 Wea 服务器"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -14848,7 +14848,7 @@ msgstr "团队不再重复问同样的问题，因为答案都在同一个地方
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "The transcript will be removed from Wea."
-msgstr ""
+msgstr "文字记录将从 Wea 中移除。"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -15054,7 +15054,7 @@ msgstr "此草稿不可用"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is newer than Wea can read. Update Wea and try again."
-msgstr ""
+msgstr "此导出内容的版本比 Wea 能读取的更新。请更新 Wea 后重试。"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is too large to import."
@@ -15242,7 +15242,7 @@ msgstr "此空间有自己的保管库。其中的 Bot 会在那里保存和使�
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "This subscription sign-in is not available in Wea yet. Use a deployment credential or choose another provider."
-msgstr ""
+msgstr "此订阅登录在 Wea 中尚不可用。请使用部署凭据或选择其他提供商。"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/mobile/app/(settings)/team-template.tsx
@@ -15880,7 +15880,7 @@ msgstr "需要更新"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
 msgid "Update Wea to connect your calendar from the desktop app."
-msgstr ""
+msgstr "请更新 Wea，以便从桌面应用连接日历。"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/lib/api/api.ts
@@ -16055,7 +16055,7 @@ msgstr "最多 512 个字母、数字、_ 或 -。"
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use Wea credits"
-msgstr ""
+msgstr "使用 Wea 额度"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "Use your own key"
@@ -16337,7 +16337,7 @@ msgstr "Wea"
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Wea credits"
-msgstr ""
+msgstr "Wea 额度"
 
 #: apps/web/src/pages/landing/LandingPage.tsx
 msgid "Wea for web, Windows and Android"
@@ -16448,7 +16448,7 @@ msgstr "欢迎回来"
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/sign-in.tsx
 msgid "Welcome to Wea"
-msgstr ""
+msgstr "欢迎使用 Wea"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
