@@ -596,6 +596,9 @@ async function listen() {
   if (state.muted || pendingCallSecretAsk(thread)) {
     dictation.stop("cancel");
     micOpen = false;
+    if (pendingCallSecretAsk(thread)) {
+      set({ caption: t`Hang up, then enter the code on screen.` });
+    }
     return;
   }
   await openMic();
@@ -676,7 +679,12 @@ async function handleTranscript(text: string) {
     return;
   }
   approvalRunId = null;
-  awaitedRunId = turn.kind === "answer" ? turn.runId : null;
+  awaitedRunId =
+    turn.kind === "answer"
+      ? turn.runId
+      : turn.kind === "follow_up"
+        ? (thread?.run?.id ?? null)
+        : null;
   awaitingReply = true;
   set({ heard: text, phase: "thinking", exchanges: [...exchanges, { role: "user", text }] });
   if (closing) {
@@ -748,7 +756,7 @@ function reactToThread() {
   if (pendingCallSecretAsk(thread)) {
     dictation.stop("cancel");
     micOpen = false;
-    set({ heard: "" });
+    set({ heard: "", caption: t`Hang up, then enter the code on screen.` });
   }
   // A turn sent back to listening mid-flight must not drop the reply it is waiting for.
   if (state.phase === "listening" && !awaitingReply) return;
