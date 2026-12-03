@@ -45,7 +45,7 @@ const IDLE: DictationSnapshot = { status: "idle", transcript: "" };
  */
 const ENDPOINT_SILENCE_MS = 1200;
 const ENDPOINT_TICK_MS = 80;
-const SILENCE_RMS = 0.035;
+const SILENCE_RMS = 0.012;
 export const MAX_ENDPOINT_RECORDING_MS = 30_000;
 /** Web Speech codes that mean the cloud recognizer cannot be used. */
 const WEB_SPEECH_SERVICE_ERRORS = new Set(["network", "service-not-allowed"]);
@@ -492,7 +492,7 @@ export class Dictation {
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       });
     } catch (error) {
       this.failListening(mine, errorText(error, t`Microphone failed`));
@@ -565,7 +565,12 @@ export class Dictation {
       if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
       const data = new Uint8Array(analyser.fftSize);
       this.sampleInput = () => {
-        if (this.token !== mine || ctx.state !== "running") return false;
+        if (this.token !== mine) return false;
+        if (ctx.state === "suspended") {
+          void ctx.resume().catch(() => undefined);
+          return false;
+        }
+        if (ctx.state !== "running") return false;
         analyser.getByteTimeDomainData(data);
         let sum = 0;
         for (const sample of data) {

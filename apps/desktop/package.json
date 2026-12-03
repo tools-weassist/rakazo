@@ -1,7 +1,7 @@
 {
   "name": "@rakazo/desktop",
   "productName": "Wea",
-  "version": "0.13.0",
+  "version": "0.13.2",
   "author": {
     "name": "Wea"
   },
@@ -140,7 +140,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "elie222",
+        "owner": "tools-weassist",
         "repo": "rakazo"
       }
     ]

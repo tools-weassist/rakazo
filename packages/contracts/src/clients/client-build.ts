@@ -23,10 +23,10 @@ export const WEA_DESKTOP_DOWNLOAD_URL =
   "https://github.com/tools-weassist/rakazo/releases/download/wea-apps/Wea-Setup.exe";
 export const WEA_ANDROID_DOWNLOAD_URL =
   "https://github.com/tools-weassist/rakazo/releases/download/wea-apps/Wea-android.apk";
-export const WEA_DESKTOP_VERSION = "0.13.1";
+export const WEA_DESKTOP_VERSION = "0.13.2";
 export const WEA_ANDROID_VERSION = "1.3.0";
 export const WEA_DESKTOP_SETUP_SHA256 =
-  "afbe5dbcb6c03266f43f40263f744cda1de899681876b4bea8e030edc408dd34";
+  "b4078acb9b9098fe84d0c3c7a3e34fdc3fa90a9d4a88559b2f12b4fb0793a52d";
 export const WEA_ANDROID_APK_SHA256 =
   "516414f12f87b0e8a084623ce7e72bfd185d848281037ded9c9cf2a5e37d3cb7";
 

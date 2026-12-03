@@ -34,10 +34,12 @@ import { appWindowTargets, desktop, permissionTarget } from "./desktop-state.js"
 import { createLocaleHandler, errorDetail, startDesktopLocale, t, withDetail } from "./i18n.js";
 import type { IpcCaller } from "./ipc/ipc.js";
 import { handleIpc, sentFrom } from "./ipc/ipc.js";
+import { inspectManualRedirect, probeSessionForUrl } from "./setup/probe-redirect.js";
 import { installServerHeaders } from "./setup/server-request-headers.js";
 import {
   DEFAULT_LOCAL_WEB_URL,
   desktopStackImageTag,
+  isAccessGateRedirect,
   isRakazoHealth,
   managedLocalOpenUrl,
   maySendDesktopStackToken,
@@ -197,18 +199,31 @@ async function probeServer(
   const url = normalizeServerUrl(rawUrl);
   if (url === null) return { ok: false, error: t("Enter a valid http:// or https:// address.") };
   const timeout = AbortSignal.timeout(PROBE_TIMEOUT_MS);
+  const requestSignal = signal ? AbortSignal.any([timeout, signal]) : timeout;
+  const probeSession = probeSessionForUrl(url);
+  const requestHeaders = { ...headers, "content-type": "application/json" };
+  const requestBody = JSON.stringify({ json: {} });
+  const healthUrl = `${url}/rpc/health`;
 
   try {
-    const response = await net.fetch(`${url}/rpc/health`, {
+    const fetchImpl = probeSession ? probeSession.fetch.bind(probeSession) : net.fetch;
+    const response = await fetchImpl(healthUrl, {
       method: "POST",
-      headers: { ...headers, "content-type": "application/json" },
-      body: JSON.stringify({ json: {} }),
+      headers: requestHeaders,
+      body: requestBody,
       cache: "no-store",
-      credentials: "omit",
+      credentials: "include",
       redirect: "manual",
-      signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+      signal: requestSignal,
     });
     if (response.status >= 300 && response.status < 400) {
+      if (
+        isAccessGateRedirect(response.headers.get("location") ?? "", {
+          "www-authenticate": response.headers.get("www-authenticate") ?? undefined,
+        })
+      ) {
+        return { ok: true, status: response.status, url };
+      }
       return {
         ok: false,
         status: response.status,
@@ -239,6 +254,22 @@ async function probeServer(
       url,
     };
   } catch (error) {
+    if (!requestSignal.aborted) {
+      const redirectInfo = await inspectManualRedirect({
+        method: "POST",
+        url: healthUrl,
+        headers: requestHeaders,
+        body: requestBody,
+        ...(probeSession ? { probeSession } : {}),
+        signal: requestSignal,
+      });
+      if (
+        redirectInfo !== null &&
+        isAccessGateRedirect(redirectInfo.redirectUrl, redirectInfo.headers)
+      ) {
+        return { ok: true, status: redirectInfo.statusCode, url };
+      }
+    }
     return { ok: false, url, error: probeFailureMessage(error) };
   }
 }
@@ -619,9 +650,7 @@ app.whenReady().then(async () => {
       const options: Electron.MessageBoxOptions = {
         type: "info",
         title: t("Mac app control"),
-        message: readyForRestart
-          ? t("Restart Wea to finish setup")
-          : t("Set up Mac app control"),
+        message: readyForRestart ? t("Restart Wea to finish setup") : t("Set up Mac app control"),
         detail: readyForRestart
           ? undefined
           : t(

@@ -201,6 +201,40 @@ export function safeExternalUrl(targetUrl: string): string | null {
   }
 }
 
+/** True when a URL points to an interactive Cloudflare Access login/auth page. */
+export function isAccessGateUrl(rawUrl: string): boolean {
+  try {
+    const url = new URL(rawUrl);
+    return (
+      url.protocol === "https:" &&
+      url.hostname.endsWith(".cloudflareaccess.com") &&
+      url.pathname.startsWith("/cdn-cgi/access/")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** True while a URL on the app origin is still an access-proxy callback path. */
+export function isAccessGatePath(rawUrl: string): boolean {
+  try {
+    return new URL(rawUrl).pathname.startsWith("/cdn-cgi/access/");
+  } catch {
+    return false;
+  }
+}
+
+/** True when a 3xx redirect is an interactive Cloudflare Access challenge. */
+export function isAccessGateRedirect(
+  redirectUrl: string,
+  headers: Record<string, string | string[] | undefined>,
+): boolean {
+  const rawAuth = headers["www-authenticate"];
+  const wwwAuth = Array.isArray(rawAuth) ? rawAuth.join(",") : (rawAuth ?? "");
+  if (/^Cloudflare-Access\b/i.test(wwwAuth.trim())) return true;
+  return isAccessGateUrl(redirectUrl);
+}
+
 export function isRakazoHealth(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const json = (value as { json?: unknown }).json;

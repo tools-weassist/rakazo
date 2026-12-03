@@ -10,7 +10,10 @@ import {
 } from "../auth/oauth-callback.js";
 import { appWindowTargets, desktop } from "../desktop-state.js";
 import { t, withDetail } from "../i18n.js";
+import { inspectManualRedirect, probeSessionForUrl } from "../setup/probe-redirect.js";
 import {
+  isAccessGatePath,
+  isAccessGateUrl,
   probeFailureMessage,
   safeExternalUrl,
   serverHeadersFor,
@@ -192,12 +195,31 @@ export function createWindow(url: string, partition: string | null) {
   const pairAfterNavigation = () => {
     if (desktop.mainWindow === win) void desktop.userDevices?.pair();
   };
-  win.webContents.on("did-navigate", pairAfterNavigation);
+  let accessGateActive = false;
+  win.webContents.on("did-navigate", (_event, navigatedUrl) => {
+    if (
+      targetOrigin !== null &&
+      safeOrigin(navigatedUrl) === targetOrigin &&
+      !isAccessGatePath(navigatedUrl)
+    ) {
+      accessGateActive = false;
+    }
+    pairAfterNavigation();
+  });
   win.webContents.on("did-navigate-in-page", pairAfterNavigation);
   // Server redirects skip will-navigate, so a same-origin link could otherwise land elsewhere.
-  const keepOnAppOrigin = (event: Electron.Event<{ url: string; isMainFrame: boolean }>) => {
+  // Allow an interactive access-gate (e.g. Cloudflare Access) redirect chain to complete in-app.
+  const keepOnAppOrigin = (
+    event: Electron.Event<{ url: string; isMainFrame: boolean }>,
+    fromRedirect: boolean,
+  ) => {
     if (!event.isMainFrame) return;
     if (targetOrigin !== null && safeOrigin(event.url) === targetOrigin) return;
+    if (fromRedirect && isAccessGateUrl(event.url)) {
+      accessGateActive = true;
+      return;
+    }
+    if (accessGateActive) return;
     event.preventDefault();
     const external = safeExternalUrl(event.url);
     if (external !== null) void shell.openExternal(external);
@@ -205,8 +227,8 @@ export function createWindow(url: string, partition: string | null) {
   win.webContents.on("context-menu", (_event, params) => {
     Menu.buildFromTemplate(contextMenuTemplate(params)).popup({ window: win });
   });
-  win.webContents.on("will-navigate", keepOnAppOrigin);
-  win.webContents.on("will-redirect", keepOnAppOrigin);
+  win.webContents.on("will-navigate", (event) => keepOnAppOrigin(event, false));
+  win.webContents.on("will-redirect", (event) => keepOnAppOrigin(event, true));
   // The popup has no address bar, so a loopback redirect would otherwise strand
   // the user on a blank window holding the authorization code in a URL they
   // cannot read. Capture it here and hand it to the app instead.
@@ -294,16 +316,20 @@ export function createWindow(url: string, partition: string | null) {
 export async function probeDocument(url: string): Promise<ServerUnavailable | null> {
   // Test/dev harnesses may load data: or file: documents; only probe real servers.
   if (!url.startsWith("http://") && !url.startsWith("https://")) return null;
+  const timeout = AbortSignal.timeout(PROBE_TIMEOUT_MS);
+  const probeSession = probeSessionForUrl(url);
+  const headers = desktop.currentSetup?.headers
+    ? serverHeadersFor(url, desktop.currentSetup)
+    : undefined;
   try {
-    const response = await net.fetch(url, {
+    const fetchImpl = probeSession ? probeSession.fetch.bind(probeSession) : net.fetch;
+    const response = await fetchImpl(url, {
       method: "GET",
-      ...(desktop.currentSetup?.headers
-        ? { headers: serverHeadersFor(url, desktop.currentSetup) }
-        : {}),
+      ...(headers ? { headers } : {}),
       redirect: "manual",
       cache: "no-store",
-      credentials: "omit",
-      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+      credentials: "include",
+      signal: timeout,
     });
     // Allow 3xx (e.g. / → /login); reject hard HTTP errors before opening a window.
     if (response.status >= 400) {
@@ -314,6 +340,16 @@ export async function probeDocument(url: string): Promise<ServerUnavailable | nu
     }
     return null;
   } catch (error) {
+    if (!timeout.aborted) {
+      const redirectInfo = await inspectManualRedirect({
+        method: "GET",
+        url,
+        ...(headers ? { headers } : {}),
+        ...(probeSession ? { probeSession } : {}),
+        signal: timeout,
+      });
+      if (redirectInfo !== null) return null;
+    }
     const detail = probeFailureMessage(error);
     return withDetail(new ServerUnavailable(detail), detail);
   }
@@ -356,6 +392,11 @@ function loadAppUrl(win: BrowserWindow, url: string): Promise<AppDocumentState> 
             t("The server answered with HTTP {status}.", { status: mainStatus }),
           ),
         );
+        return;
+      }
+      if (isAccessGateUrl(contents.getURL())) {
+        contents.removeListener("render-process-gone", onGone);
+        resolve("ready");
         return;
       }
       void waitForMountedAppDocument(contents, APP_MOUNT_TIMEOUT_MS)

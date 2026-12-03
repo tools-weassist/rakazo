@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_LOCAL_WEB_URL,
   desktopStackImageTag,
+  isAccessGatePath,
+  isAccessGateRedirect,
+  isAccessGateUrl,
   isRakazoHealth,
   managedLocalOpenUrl,
   maySendDesktopStackToken,
@@ -333,5 +336,39 @@ describe("probe failures", () => {
     ["something else entirely", "Could not reach that address."],
   ])("explains %s", (message, expected) => {
     expect(probeFailureMessage(new Error(message))).toBe(expected);
+  });
+});
+
+describe("access gate detection", () => {
+  it("recognizes Cloudflare Access login URLs and callback paths", () => {
+    expect(
+      isAccessGateUrl(
+        "https://dev-weassist.cloudflareaccess.com/cdn-cgi/access/login/wea.weassist.io?kid=123",
+      ),
+    ).toBe(true);
+    expect(isAccessGateUrl("http://dev-weassist.cloudflareaccess.com/cdn-cgi/access/login")).toBe(
+      false,
+    );
+    expect(isAccessGateUrl("https://example.com/cdn-cgi/access/login")).toBe(false);
+    expect(isAccessGateUrl("https://dev-weassist.cloudflareaccess.com/other")).toBe(false);
+    expect(isAccessGatePath("https://wea.weassist.io/cdn-cgi/access/authorized?nonce=1")).toBe(
+      true,
+    );
+    expect(isAccessGatePath("https://wea.weassist.io/")).toBe(false);
+  });
+
+  it("recognizes Cloudflare Access redirects by header or destination URL", () => {
+    expect(
+      isAccessGateRedirect("https://example.com/login", {
+        "www-authenticate": 'Cloudflare-Access resource_metadata="https://wea.weassist.io/..."',
+      }),
+    ).toBe(true);
+    expect(
+      isAccessGateRedirect(
+        "https://dev-weassist.cloudflareaccess.com/cdn-cgi/access/login/wea.weassist.io",
+        {},
+      ),
+    ).toBe(true);
+    expect(isAccessGateRedirect("https://example.com/other", {})).toBe(false);
   });
 });
