@@ -77,8 +77,8 @@ export const NL_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter} heeft je uitgenodigd om lid te worden van {organization} op Wea.",
   "Join {organization}": "Word lid van {organization}",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "Deze uitnodiging verloopt over 7 dagen. Log in met dit e-mailadres om haar te accepteren.",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "Deze uitnodiging verloopt over 7 dagen. Log in of maak een account aan met dit e-mailadres om haar te accepteren.",
   "{inviter} invited you to {space} on Wea": "{inviter} heeft je uitgenodigd voor {space} op Wea",
   "{inviter} invited you to join {space} on Wea.":
     "{inviter} heeft je uitgenodigd om lid te worden van {space} op Wea.",

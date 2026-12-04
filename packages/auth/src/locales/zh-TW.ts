@@ -69,8 +69,8 @@ export const ZH_TW_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter} 邀請你加入 Wea 上的 {organization}。",
   "Join {organization}": "加入 {organization}",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "此邀請將在 7 天後過期。請使用此電子郵件地址登入以接受邀請。",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "此邀請將在 7 天後過期。請使用此電子郵件地址登入或建立帳號以接受邀請。",
   "{inviter} invited you to {space} on Wea": "{inviter} 邀請你加入 Wea 上的 {space}",
   "{inviter} invited you to join {space} on Wea.": "{inviter} 邀請你加入 Wea 上的 {space}。",
   "Join {space}": "加入 {space}",

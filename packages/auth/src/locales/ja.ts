@@ -77,8 +77,8 @@ export const JA_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter}さんがWeaの{organization}への参加にあなたを招待しました。",
   "Join {organization}": "{organization}に参加",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "この招待は7日後に期限切れになります。承諾するには、このメールアドレスでサインインしてください。",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "この招待は7日後に期限切れになります。承諾するには、このメールアドレスでサインインするか、アカウントを作成してください。",
   "{inviter} invited you to {space} on Wea": "{inviter}さんがWeaの{space}にあなたを招待しました",
   "{inviter} invited you to join {space} on Wea.":
     "{inviter}さんがWeaの{space}への参加にあなたを招待しました。",

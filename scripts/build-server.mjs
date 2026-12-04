@@ -37,7 +37,7 @@ export function serverBuildOptions(entry, outfile) {
         name: "external-node-modules",
         setup(builder) {
           builder.onResolve({ filter: /^[^./]/ }, async (args) => {
-            if (args.pluginData?.inner) return undefined;
+            if (args.pluginData?.inner || args.kind === "entry-point") return undefined;
             if (args.path.startsWith("node:") || builtins.has(args.path)) {
               return { path: args.path, external: true };
             }
@@ -50,6 +50,8 @@ export function serverBuildOptions(entry, outfile) {
             });
             if (resolved.errors.length > 0) return { errors: resolved.errors };
             let relative = path.relative(path.dirname(outfile), resolved.path);
+            // Another drive (Windows): no relative path exists, so import the file URL.
+            if (path.isAbsolute(relative)) return { path: pathToFileURL(resolved.path).href, external: true };
             if (!relative.startsWith(".")) relative = `./${relative}`;
             return { path: relative.split(path.sep).join("/"), external: true };
           });

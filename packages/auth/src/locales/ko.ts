@@ -77,8 +77,8 @@ export const KO_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter}님이 Wea의 {organization}에 참여하도록 초대했습니다.",
   "Join {organization}": "{organization} 참여하기",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "이 초대는 7일 후에 만료됩니다. 수락하려면 이 이메일 주소로 로그인하세요.",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "이 초대는 7일 후에 만료됩니다. 수락하려면 이 이메일 주소로 로그인하거나 계정을 만드세요.",
   "{inviter} invited you to {space} on Wea": "{inviter}님이 Wea의 {space}에 초대했습니다",
   "{inviter} invited you to join {space} on Wea.":
     "{inviter}님이 Wea의 {space}에 참여하도록 초대했습니다.",

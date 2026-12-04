@@ -51,6 +51,9 @@ it("renders Brandi's landing copy, real bot names, and the download links", asyn
   expect(host.textContent).toMatch(
     /Wea gives business owners, outsourced professionals or virtual assistants teams of AI\sbots/,
   );
+  expect(host.textContent).toContain(
+    "They help you set up and manage your AI brain, draft, schedule and follow up, then wait for your yes.",
+  );
   expect(host.textContent).toContain("Work with Wea like a calm, capable team");
   expect(host.textContent).toContain("Hire the team your work needs");
   expect(host.textContent).toContain("3 teams,");
@@ -85,6 +88,9 @@ it("renders Brandi's landing copy, real bot names, and the download links", asyn
   expect(host.textContent).toContain("Wea asks before it acts");
   expect(host.textContent).toContain("Bots hand off to each other");
   expect(host.textContent).toContain("It learns how you work");
+  expect(host.textContent).toContain(
+    "Every bot gets its own cloud computer, where it can use files, a browser and apps.",
+  );
   expect(host.textContent).toContain("how you file receipts");
   expect(host.textContent).toContain("suggest a monthly reminder");
   expect(host.querySelector('[data-testid="feature-learns"]')?.textContent).not.toContain(

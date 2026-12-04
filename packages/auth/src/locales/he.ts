@@ -74,8 +74,8 @@ export const HE_MESSAGES: Record<string, string> = {
   "{inviter} invited you to join {organization} on Wea.":
     "{inviter} הזמין/ה אותך להצטרף ל-{organization} ב-Wea.",
   "Join {organization}": "הצטרפות ל-{organization}",
-  "This invitation expires in 7 days. Sign in with this email address to accept it.":
-    "ההזמנה תפוג בעוד 7 ימים. כדי לקבל אותה, יש להתחבר עם כתובת האימייל הזו.",
+  "This invitation expires in 7 days. Sign in or create an account with this email address to accept it.":
+    "ההזמנה תפוג בעוד 7 ימים. כדי לקבל אותה, יש להתחבר או ליצור חשבון עם כתובת האימייל הזו.",
   "{inviter} invited you to {space} on Wea": "{inviter} הזמין/ה אותך ל-{space} ב-Wea",
   "{inviter} invited you to join {space} on Wea.": "{inviter} הזמין/ה אותך להצטרף ל-{space} ב-Wea.",
   "Join {space}": "הצטרפות ל-{space}",

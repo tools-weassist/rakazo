@@ -14,7 +14,9 @@ import { BreathLine } from "./BreathLine";
 import { ConnectSections } from "./ConnectSections";
 import { DevicesShowcase } from "./DevicesShowcase";
 import { TeamPicker } from "./TeamPicker";
+import "./wea-fonts.css";
 import "./landing.css";
+import "./motion/wea-bots.css";
 import "./motion/wea-motion.css";
 
 const LANDING_TITLE = "Wea, breathe, the busywork is handled";
@@ -277,7 +279,8 @@ export function LandingPage() {
             <p className="wea-lead" data-hero-in="">
               <Trans>
                 Wea gives business owners, outsourced professionals or virtual assistants teams of
-                AI{"\u00A0"}bots. They draft, schedule and follow up, then wait for your yes.
+                AI{"\u00A0"}bots. They help you set up and manage your AI brain, draft, schedule and
+                follow up, then wait for your yes.
               </Trans>
             </p>
             <div className="wea-ctas" data-hero-in="">
@@ -342,8 +345,9 @@ export function LandingPage() {
               </h2>
               <p className="wea-lead">
                 <Trans>
-                  Give each bot its own job, and add another when the work grows. You keep the final
-                  say on everything.
+                  Give each bot its own job, and add another when the work grows. Every bot gets
+                  its own cloud computer, where it can use files, a browser and apps. You keep the
+                  final say on everything.
                 </Trans>
               </p>
             </div>
