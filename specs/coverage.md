@@ -1,0 +1,93 @@
+# Coverage
+
+Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle. This repo is WeAssist's fork of the upstream Rakazo app (Wea). The box that runs it is specified in weassist-infra `specs/017-wea-box/spec.md` (host, deploy, backups, health, rollback). `n/a` rows are upstream-owned or not applicable here. `gap` rows are not met yet and are honest open work, owner Mark's AI agents, tracked in that spec.
+
+- [x] B01 n/a: upstream product repo; fork changes are specified in weassist-infra specs/017-wea-box
+- [x] B02 gap: no five-section spec in this repo yet; the fork's spec is weassist-infra specs/017-wea-box/spec.md
+- [x] B03 gap: repo settings (private, branch rules) not audited in this task
+- [x] B04 docs/ and the existing picker code were read before the model-switch fix; no new library added
+- [x] B05 pnpm-lock.yaml with frozen installs, .github/workflows/dependency-security.yml
+- [x] B06 secrets live in the box .env and the work vault (slugs in weassist-infra specs/017-wea-box); .env.example holds names only
+- [x] B07 n/a: no agent-started dev stack for this repo; checks run through vitest
+- [x] B08 n/a: upstream design system in packages/ui-web; the fork changes copy and the model picker only
+- [x] B09 this file
+- [x] B10 packages/testkit (fixtures, emulator, flows) with component tests beside the code
+- [x] B11 n/a: not a new site
+- [x] B12 gap: knip not wired yet; see B13
+- [x] B13 .trunk/trunk.yaml action maintainability-on-push runs `pnpm run maint` (dependency-cruiser cycles, jscpd copy-paste at 0.5%); gap: knip, size and complexity caps not wired
+- [x] B14 n/a: pushes go to our own fork
+- [x] B15 specs/alignment.md
+- [x] B16 gap: no Journeys table; upstream has e2e flows in packages/testkit/src/flows
+- [x] B17 gap: demo for the main-model change waits on its live check on the box
+- [x] B18 gap: cases per flow not written for the fork's changes beyond the unit tests in ModelRoleSettings.test.tsx
+- [x] B19 gap: no ISO 25010 quality table for the fork's features
+- [x] B20 n/a: upstream owns the theme tokens; the fork follows them
+- [x] B21 gap: tests are not run by a Trunk pre-push action yet; `pnpm test` is capped with --maxWorkers=3
+- [x] B22 n/a: the app root is the upstream sign-in and app shell
+- [x] B23 gap: no architecture decision records in this repo
+- [x] T01 .trunk/trunk.yaml enables gitleaks
+- [x] T02 .github/workflows/dependency-security.yml
+- [x] T03 .trunk/trunk.yaml action block-push-on-opengrep
+- [x] T04 biome.jsonc (`pnpm lint`) and tsconfig.base.json
+- [x] T05 vitest.config.ts and unit tests beside code, for example apps/web/src/pages/model-settings/ModelRoleSettings.test.tsx
+- [x] T06 gap: no every-page crawl in the push gate; upstream e2e in packages/testkit
+- [x] T07 gap: no text-scale gate
+- [x] T08 gap: migrations are upstream's (packages/db); safe-migration check not wired into the gate
+- [x] T09 gap: test results records not kept in this repo; results go to A:/logs/receipts per task
+- [x] T10 n/a: no Safari-specific gate; upstream owns browser support
+- [x] T11 n/a: AI answer quality is upstream's evals (packages/testkit/src/evals)
+- [x] T12 gap: no red-team run for the fork
+- [x] T13 gap: no AI cost and speed check for the fork; OpenRouter key cap in weassist-infra specs/017-wea-box
+- [x] T14 gap: no accessibility-in-depth gate
+- [x] T15 gap: no visual regression gate
+- [x] T16 n/a: not a content site
+- [x] T17 n/a: no public form of the fork's own
+- [x] T18 n/a: no analytics added by the fork
+- [x] T19 gap: upstream API tests exist; no contract fuzz in the gate
+- [x] T20 packages/testkit flows cover per-user model connections; the fork's per-user isolation test is listed in weassist-infra specs/017-wea-box
+- [x] T21 gap: no live security scan of the box
+- [x] T22 gap: lockfile advisories not reviewed in this task; .github/workflows/dependency-security.yml scans
+- [x] T23 n/a: no search or retrieval feature changed by the fork
+- [x] T24 gap: no specs/requirements.md trace register
+- [x] T25 package.json `test` and `test:pi` run vitest with --maxWorkers=3
+- [x] T26 gap: gate runs whole-repo checks, not incremental
+- [x] T27 gap: Playwright mute patch not checked for this repo
+- [x] I01 n/a: the fork adds no inbound data path; upstream owns its own
+- [x] I02 n/a: no payments, ads or CRM in the fork's changes
+- [x] I03 n/a: no analytics in the fork
+- [x] I04 n/a: no email sent by the fork's changes
+- [x] I05 OpenRouter key `wea-staff` with a monthly hard cap, recorded in weassist-infra specs/017-wea-box
+- [x] I06 gap: rate limits on public endpoints are upstream's, not reviewed here
+- [x] D01 deploys are started by hand from the tip of main, per weassist-infra specs/017-wea-box
+- [x] D02 the box builds the images from main (weassist-infra specs/017-wea-box)
+- [x] D03 live commit read back after each deploy (weassist-infra specs/017-wea-box, Check)
+- [x] D08 n/a: web app behind sign-in, not a public website; the box proxy owns caching
+- [x] D04 gap: stale-tab behaviour after deploy not tested for the fork
+- [x] D05 gap: no live-session-safe deploy window defined
+- [x] D06 sign-in in front via Cloudflare Access with Google (weassist-infra specs/017-wea-box)
+- [x] D07 rollback is the previous image tag in weassist-infra specs/017-wea-box; not rehearsed this task
+- [x] R01 n/a: not a marketing website
+- [x] R02 Uptime Kuma monitor on the box (weassist-infra specs/017-wea-box)
+- [x] R03 gap: scheduled jobs of the fork not separately watched; box backup timer in weassist-infra specs/017-wea-box
+- [x] R04 Docker health checks in infra/compose compose files, box checks in mkb-vpsops spec 005
+- [x] R05 box alerts go to #infra-alerts (mkb-vpsops spec 005)
+- [x] R06 mkb-agentops spec 110 daily responder covers the box
+- [x] R07 mkb-agentops spec 110
+- [x] R08 mkb-vpsops spec 011 and Lynis score in weassist-infra specs/017-wea-box
+- [x] R09 mkb-vpsops spec 002 and the weekly BuildKit cache prune in weassist-infra specs/017-wea-box
+- [x] R10 gap: upstream logging; the fork adds no new scripts
+- [x] R11 box changes follow work-safely-on-production, serial and backed up (weassist-infra specs/017-wea-box)
+- [x] R12 gap: error tracking for real users not set for the fork
+- [x] R13 gap: AI usage is watched only through the OpenRouter key cap
+- [x] R14 Kuma paging per mkb-vpsops spec 005
+- [x] R15 n/a: not a marketing website, sits behind Cloudflare Access
+- [x] R16 n/a: the repo declares no install-or-register items
+- [x] R17 n/a: no automation sends or tracks messages in the fork
+- [x] R18 n/a: the fork sends no bulk outbound messages
+- [x] R19 gap: no deprecation record for the allowlist change beyond weassist-infra specs/017-wea-box
+- [x] X01 weassist-infra specs/017-wea-box and skill keep-sites-up site-down runbook
+- [x] X02 the main-model fix ships with two tests that fail on the old code (ModelRoleSettings.test.tsx)
+- [x] V01 daily Kopia backup of the box database offsite (weassist-infra specs/017-wea-box)
+- [x] V02 gap: restore of the Wea database not proven in this task; Kopia restore in weassist-infra specs/017-wea-box
+- [x] V03 backup before every box change, for example `A:/backups/wea-allowlist/` for the .env
+- [x] V04 gap: no rebuild drill for the wea-box server

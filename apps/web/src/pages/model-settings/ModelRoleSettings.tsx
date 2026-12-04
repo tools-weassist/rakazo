@@ -342,7 +342,22 @@ export function ModelRoleSettings({
       )}
       <ol className="divide-y divide-border rounded-xl border border-border">
         {primary ? null : (
-          <li className={`${rowClass} ${ordered ? "ps-8" : ""}`} data-testid="model-role-default">
+          <li
+            className={`${rowClass} ${ordered ? "ps-8" : ""}`}
+            data-testid="model-role-default"
+            // Dropping a fallback on the first row makes it the main model.
+            onDragOver={(event) => {
+              if (!drag) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+            }}
+            onDrop={(event) => {
+              event.preventDefault();
+              const dragged = drag && rows.find((item) => modelRoleChoiceKey(item) === drag.key);
+              setDrag(null);
+              if (dragged) void setPrimary(dragged);
+            }}
+          >
             {ordered ? number(0) : null}
             <RoleModelPicker
               trigger={pickerTrigger(
@@ -489,6 +504,12 @@ export function ModelRoleSettings({
                       </DropdownMenuSub>
                       <DropdownMenuSeparator />
                     </>
+                  ) : null}
+                  {/* With no main model chosen the first row is the deployment's, so "Move up" cannot reach it. */}
+                  {!isPrimary && role === "main" ? (
+                    <DropdownMenuItem onClick={() => void setPrimary(choice)}>
+                      <Trans>Make main model</Trans>
+                    </DropdownMenuItem>
                   ) : null}
                   {rows.length > 1 ? (
                     <>

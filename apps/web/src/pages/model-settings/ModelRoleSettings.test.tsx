@@ -273,6 +273,34 @@ describe("shared role editor", () => {
       expect.anything(),
     );
   });
+  it("makes a fallback the main model while the first row is still the deployment's default", async () => {
+    saved = { primary: null, backups: [chat, mini], deploymentPrimary: jev };
+    await render();
+    await menu("Chat", "Make main model");
+    expect(api.setRole).toHaveBeenLastCalledWith(
+      expect.objectContaining({ primary: chat, backups: [mini] }),
+      expect.anything(),
+    );
+  });
+  it("makes a fallback dropped on the deployment's default row the main model", async () => {
+    saved = { primary: null, backups: [chat, mini], deploymentPrimary: jev };
+    await render();
+    const dragEvent = async (target: Element, type: string) => {
+      const event = Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+        dataTransfer: { setDragImage: () => undefined },
+        clientY: 0,
+      });
+      await act(async () => target.dispatchEvent(event));
+    };
+    const row = (id: string) => container.querySelector(`[data-testid="${id}"]`)!;
+    await dragEvent(row("model-role-row-3"), "dragstart");
+    await dragEvent(row("model-role-default"), "dragover");
+    await dragEvent(row("model-role-default"), "drop");
+    expect(api.setRole).toHaveBeenLastCalledWith(
+      expect.objectContaining({ primary: mini, backups: [chat] }),
+      expect.anything(),
+    );
+  });
   it("names the deployment's model and resets to it, keeping the fallbacks", async () => {
     saved = { primary: jev, backups: [mini], deploymentPrimary: chat };
     await render({ modelRole: "approval", title: "Approval model" });
