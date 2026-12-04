@@ -1,0 +1,60 @@
+# Push gate (rule 76): Trunk runs the maintainability check (register B13) before every push.
+version: 0.1
+cli:
+  version: 1.25.0
+plugins:
+  sources:
+    - id: trunk
+      ref: v1.11.0
+      uri: https://github.com/trunk-io/plugins
+lint:
+  enabled:
+    - gitleaks@8.30.1
+    - stylelint@18.1.0:
+        packages:
+          - stylelint-declaration-strict-value@1.13.0
+actions:
+  definitions:
+    - id: maintainability-on-push
+      run: sh -c '[ -f package.json ] || exit 0; pnpm run --silent maint'
+      triggers: [{git_hooks: [pre-push]}]
+      environment: # pnpm resolves to the safe-chain shims, which call the mise safe-chain shim; Trunk passes none of these
+        - name: PATH
+          value: ${env.PATH}
+        - name: PATHEXT
+          value: ${env.PATHEXT}
+        - name: MISE_GLOBAL_CONFIG_FILE
+          value: ${env.MISE_GLOBAL_CONFIG_FILE}
+        - name: LOCALAPPDATA
+          value: ${env.LOCALAPPDATA}
+        - name: USERPROFILE
+          value: ${env.USERPROFILE}
+    - id: tests-on-push # only the test files of the changed sources (rule 54)
+      run: sh -c 't=""; for f in $(git diff --name-only --diff-filter=d origin/main...HEAD | grep -E "[.]tsx?$"); do b=${f%.*}; b=${b%.test}; for s in "$b.test.ts" "$b.test.tsx"; do [ -f "$s" ] && t="$t $s"; done; done; [ -z "$t" ] && exit 0; pnpm exec vitest run --maxWorkers=3 $(printf "%s\n" $t | sort -u)'
+      triggers: [{git_hooks: [pre-push]}]
+      environment:
+        - name: PATH
+          value: ${env.PATH}
+        - name: PATHEXT
+          value: ${env.PATHEXT}
+        - name: MISE_GLOBAL_CONFIG_FILE
+          value: ${env.MISE_GLOBAL_CONFIG_FILE}
+        - name: LOCALAPPDATA
+          value: ${env.LOCALAPPDATA}
+        - name: USERPROFILE
+          value: ${env.USERPROFILE}
+    - id: block-push-on-opengrep
+      triggers: [{git_hooks: [pre-push]}]
+      environment: # the mise shim needs both, Trunk passes neither
+        - name: MISE_GLOBAL_CONFIG_FILE
+          value: ${env.MISE_GLOBAL_CONFIG_FILE}
+        - name: PATHEXT
+          value: ${env.PATHEXT}
+        - name: PATH
+          value: ${env.PATH}
+      # exit 1 = findings, blocks; exit 2+ = scanner crash: error printed, retried once, then passes
+      run: sh -c 't=$(command -v timeout) && t="$t 60"; o="scan --experimental --disable-version-check --error --severity ERROR --severity WARNING --baseline-commit origin/main --config C:/ProgramData/opengrep/semgrep-rules ."; for n in 1 2; do $t opengrep $o; rc=$?; case $rc in 0|1) exit $rc;; 2|124) ;; *) echo "opengrep setup error (exit $rc), push blocked" >&2; exit $rc;; esac; echo "opengrep crashed (exit $rc, not a finding), try $n of 2" >&2; done; echo "opengrep crashed twice (exit $rc), push not blocked, run it by hand" >&2'
+  enabled:
+    - maintainability-on-push
+    - tests-on-push
+    - block-push-on-opengrep

@@ -21,8 +21,8 @@ Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle. 
 - [x] B17 gap: demo for the main-model change waits on its live check on the box
 - [x] B18 gap: cases per flow not written for the fork's changes beyond the unit tests in ModelRoleSettings.test.tsx
 - [x] B19 gap: no ISO 25010 quality table for the fork's features
-- [x] B20 n/a: upstream owns the theme tokens; the fork follows them
-- [x] B21 gap: tests are not run by a Trunk pre-push action yet; `pnpm test` is capped with --maxWorkers=3
+- [x] B20 .stylelintrc.json (declaration-strict-value) enabled as stylelint in .trunk/trunk.yaml; upstream owns the theme tokens
+- [x] B21 .trunk/trunk.yaml action tests-on-push runs the test file beside each changed source file, capped at --maxWorkers=3
 - [x] B22 n/a: the app root is the upstream sign-in and app shell
 - [x] B23 gap: no architecture decision records in this repo
 - [x] T01 .trunk/trunk.yaml enables gitleaks
