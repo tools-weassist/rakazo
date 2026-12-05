@@ -65,3 +65,21 @@ for a yes before anything goes out, on a box WeAssist controls.
 | J25 | Support and licences | Member, account menu > Support; Settings > General > licences | Any | Mail to tools@weassist.io | Live walk |
 | J26 | Unknown page | Anyone, any unknown URL | Any | Not-found page with a way home | Live walk |
 | J27 | Log out | Member, account menu > **Log out** | Any | Back to sign-in | `sign-out.test.tsx`, live walk |
+
+## Quality bar
+
+Register row B19, ISO/IEC 25010:2023 product quality model. Baselines are facts read in the 2026-12-05 live walk (`A:/logs/receipts/2026-12-05-wea-journeys/results.md`); this spec covers the Wea fork's behaviour on the WeAssist box, the app itself is the upstream Rakazo.
+
+| Aspect | Metric | Research | Baseline (2026-12-05) | Alternatives | Floor | Gate step |
+| --- | --- | --- | --- | --- | --- | --- |
+| Functional suitability | Every journey row passes in a real tab | [ISO/IEC 25010](https://www.iso.org/standard/78176.html) | 6 of 8 re-walk rows pass; the failures are listed in the results file | Unit tests only (rejected, miss UI faults) | No FAIL left unexplained | Live walk, results file |
+| Performance efficiency | Computer starts stay under the box cap | [Google SRE book, handling overload](https://sre.google/sre-book/handling-overload/) | `SANDBOX_MAX_COMPUTERS_TOTAL=2`; a third start gets 429 | No cap (rejected, the box can choke) | Cap read back after each deploy | Supervisor log, `printenv` |
+| Compatibility | Same image on web, desktop and Android apps | [Cloudflare Access bypass paths](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/) | `/api/*`, `/rpc/*`, `/novnc/session/*` reach the app | Separate API host (not needed) | `/` still behind Access | `curl -I` |
+| Interaction capability | A full server says so in plain words on Wake and in chat | [NN/g error message guidelines](https://www.nngroup.com/articles/error-message-guidelines/) | Plain text from `plainComputerLimitMessage`; computer stays asleep | Raw supervisor text (rejected) | No "failed to boot" for a full server | `run-error.test.ts`, live walk |
+| Reliability | A full server never marks a computer as broken | [Google SRE book, handling overload](https://sre.google/sre-book/handling-overload/) | Limit start restores `stopped` or `suspended`, not `error` | Retry until the cap clears (rejected, hides the reason) | No Recover prompt for a full server | `computer-lifecycle.test.ts` |
+| Security | Sign-up and app stay behind Access | [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) | `/sign-up` answers 302 to Access | Open sign-up (rejected) | 302 after each deploy | `curl -I` |
+| Maintainability | Fork changes stay small over upstream | [Google engineering practices, small changes](https://google.github.io/eng-practices/review/developer/small-cls.html) | One commit per fix, spec row changed with the code | Large fork rewrites (rejected) | Spec changes with code | Spec sync hook |
+| Flexibility | Deploy and roll back by image tag | [Docker Compose docs](https://docs.docker.com/compose/) | Tag in `/srv/wea/.env`, backup before each swap | Build on the box (rejected, disk too small) | Backup proven before a swap | weassist-infra spec 017 |
+| Safety | A test never touches real users | [NIST SP 800-34](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) | `[TEST]` users and bots, removed after | Real accounts (rejected) | Test data removed | Results file |
+| Business outcome | Staff can sign in and chat with a bot | [Google SRE book, monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) | Sign-in, bot chat, viewer all pass | n/a | Walk passes after each deploy | Live walk |
+| Cost | No usage-billed provider, fixed box price | [AWS Well-Architected cost pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html) | Docker computers on one CX23 | boat.dev (declined by Mark) | No paid add-on without Mark's yes | Hetzner listing |
