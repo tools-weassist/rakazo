@@ -21,6 +21,12 @@ export async function findBotContainer(botId: string, spaceId: string) {
   return undefined;
 }
 
+/** Count running managed computers on this host, every space included. */
+export async function countRunningComputers(): Promise<number> {
+  const listed = await docker.listContainers({ filters: { label: ["rakazo.managed=true"] } });
+  return listed.length;
+}
+
 /** Count managed computers for a space, including legacy workspaceId / unlabeled-managed. */
 export async function countSpaceContainers(spaceId: string): Promise<number> {
   // Do not filter by rakazo.managed=true: legacy computers are still managed via

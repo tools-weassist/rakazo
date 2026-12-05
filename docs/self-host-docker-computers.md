@@ -26,7 +26,8 @@ supervisor at startup naming the variable, rather than surfacing later as a fail
 
 Two caps bound how many computers exist. `SANDBOX_MAX_COMPUTERS_PER_USER` caps the computers one
 user's bots may have, and `SANDBOX_MAX_COMPUTERS_PER_SPACE` caps concurrent computer containers per
-Space. `SANDBOX_TEAM_SCREEN_LIMIT` caps active bot desktops on one Team Computer; desktops and
+Space. `SANDBOX_MAX_COMPUTERS_TOTAL` caps running computers on the whole Docker host, so a small server
+never chokes; a start past it answers 429. Space. `SANDBOX_TEAM_SCREEN_LIMIT` caps active bot desktops on one Team Computer; desktops and
 browsers otherwise start only when needed. `0`, the default, leaves each to the machine.
 
 The supervisor reaches Docker at `/var/run/docker.sock` (or `//./pipe/docker_engine` on Windows). Set

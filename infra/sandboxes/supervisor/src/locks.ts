@@ -3,6 +3,7 @@ import { withKeyedLock } from "./supervisor-logic.js";
 const botLifecycleLocks = new Map<string, Promise<unknown>>();
 const computerScreenLocks = new Map<string, Promise<unknown>>();
 const spaceComputerLocks = new Map<string, Promise<unknown>>();
+const hostComputerLocks = new Map<string, Promise<unknown>>();
 
 // Serialize create/delete for one bot so DELETE cannot remove a per-bot network
 // while POST still needs it between ensureBotNetwork and container attach.
@@ -27,4 +28,9 @@ export async function withSpaceComputerLock<T>(
   task: () => Promise<T>,
 ): Promise<T> {
   return withKeyedLock(spaceComputerLocks, spaceId, task);
+}
+
+// Host-wide count + start for SANDBOX_MAX_COMPUTERS_TOTAL; lock order bot, space, host.
+export async function withHostComputerLock<T>(task: () => Promise<T>): Promise<T> {
+  return withKeyedLock(hostComputerLocks, "host", task);
 }

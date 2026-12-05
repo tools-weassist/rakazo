@@ -35,6 +35,7 @@ import {
   homeVolumeMatches,
   hostComputerUser,
   resolveSpaceComputerLimit,
+  resolveTotalComputerLimit,
   screenPorts,
   screenUrlWithToken,
   xdotoolCommand,
@@ -62,12 +63,18 @@ import { assertComputerHomeWritable } from "./home-ownership.js";
 import {
   assertBotHomePath,
   ComputerIdentityError,
+  countRunningComputers,
   countSpaceContainers,
   findBotContainer,
   isRakazoContainer,
   managedContainer,
 } from "./identity.js";
-import { withBotLifecycleLock, withComputerScreenLock, withSpaceComputerLock } from "./locks.js";
+import {
+  withBotLifecycleLock,
+  withComputerScreenLock,
+  withHostComputerLock,
+  withSpaceComputerLock,
+} from "./locks.js";
 import {
   computerNetworkName,
   ensureBotNetwork,
@@ -148,6 +155,25 @@ app.get("/diagnostics/egress", (c) => c.text(computerEgressReport()));
 
 app.use("/computers", limitSupervisorRequestBody);
 app.use("/computers/*", limitSupervisorRequestBody);
+
+// Host-wide cap so a small box never chokes its other apps.
+async function withHostAdmission(start: () => Promise<unknown>): Promise<Response | undefined> {
+  const limit = resolveTotalComputerLimit();
+  if (limit === 0) {
+    await start();
+    return undefined;
+  }
+  return withHostComputerLock(async () => {
+    if ((await countRunningComputers()) >= limit) {
+      return Response.json(
+        { error: `Computer limit reached for this server (max: ${limit} running)` },
+        { status: 429 },
+      );
+    }
+    await start();
+    return undefined;
+  });
+}
 
 app.post("/computers", async (c) => {
   const headers = identityHeaders(c);
@@ -272,7 +298,10 @@ app.post("/computers", async (c) => {
             (await reconnectBotComputer(existing, body.botId, networkOwner, Boolean(endpoint))))
         ) {
           const started = !info.State.Running;
-          if (started) await existing.start();
+          if (started) {
+            const full = await withHostAdmission(() => existing.start());
+            if (full) return full;
+          }
           return c.json({
             id: existing.id,
             image: COMPUTER_IMAGE,
@@ -374,10 +403,19 @@ app.post("/computers", async (c) => {
         });
       };
 
+      // A replacement swaps a running computer for a new one; only new ones need a host slot.
+      const admitted = async (): Promise<Response> => {
+        if (existing) return createComputer();
+        let created: Response | undefined;
+        const full = await withHostAdmission(async () => {
+          created = await createComputer();
+        });
+        return full ?? (created as Response);
+      };
       if (spaceComputerLimit > 0) {
-        return await withSpaceComputerLock(body.spaceId, createComputer);
+        return await withSpaceComputerLock(body.spaceId, admitted);
       }
-      return await createComputer();
+      return await admitted();
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

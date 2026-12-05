@@ -949,6 +949,25 @@ describe("space computer limit enforcement", () => {
     expect(mocks.docker.createContainer).not.toHaveBeenCalled();
   });
 
+  it("rejects a new computer with 429 when the host-wide running limit is reached", async () => {
+    setupContainerFixture();
+    vi.stubEnv("SANDBOX_MAX_COMPUTERS_TOTAL", "1");
+    mocks.docker.listContainers.mockImplementation(
+      async (opts?: { filters?: { label?: string[] } }) => {
+        const labels = opts?.filters?.label ?? [];
+        if (labels.some((l: string) => l.startsWith("rakazo.botId="))) return [];
+        return [{ Id: "c1", Labels: { "rakazo.managed": "true", "rakazo.spaceId": "other" } }];
+      },
+    );
+
+    const response = await provisionBot("bot-new", "space-1");
+    expect(response.status).toBe(429);
+    expect(await response.json()).toEqual({
+      error: "Computer limit reached for this server (max: 1 running)",
+    });
+    expect(mocks.docker.createContainer).not.toHaveBeenCalled();
+  });
+
   it("allows new container creation when under space limit", async () => {
     setupContainerFixture();
     vi.stubEnv("SANDBOX_MAX_COMPUTERS_PER_SPACE", "2");

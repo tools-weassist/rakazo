@@ -86,17 +86,24 @@ export function resolveTeamScreenLimit(value = process.env.SANDBOX_TEAM_SCREEN_L
   return Math.min(limit, MAX_DESKTOP_DISPLAY);
 }
 
-export function resolveSpaceComputerLimit(
-  value = process.env.SANDBOX_MAX_COMPUTERS_PER_SPACE,
-): number {
+function resolveCountLimit(name: string, value: string | undefined): number {
   if (value === undefined || value.trim() === "" || isUnlimited(value)) return 0;
   const limit = Number(value);
   if (!Number.isSafeInteger(limit) || limit < 1) {
-    throw new Error(
-      "SANDBOX_MAX_COMPUTERS_PER_SPACE must be a positive integer, or 0 for no configured cap",
-    );
+    throw new Error(`${name} must be a positive integer, or 0 for no configured cap`);
   }
   return limit;
+}
+
+export function resolveSpaceComputerLimit(
+  value = process.env.SANDBOX_MAX_COMPUTERS_PER_SPACE,
+): number {
+  return resolveCountLimit("SANDBOX_MAX_COMPUTERS_PER_SPACE", value);
+}
+
+/** Running computers on this Docker host, all spaces and users together. */
+export function resolveTotalComputerLimit(value = process.env.SANDBOX_MAX_COMPUTERS_TOTAL): number {
+  return resolveCountLimit("SANDBOX_MAX_COMPUTERS_TOTAL", value);
 }
 
 /**
