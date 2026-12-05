@@ -17,7 +17,7 @@ Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle. 
 - [x] B13 .trunk/trunk.yaml action maintainability-on-push runs `pnpm run maint` (dependency-cruiser cycles, jscpd copy-paste at 0.5%); gap: knip, size and complexity caps not wired
 - [x] B14 n/a: pushes go to our own fork
 - [x] B15 specs/alignment.md
-- [x] B16 specs/001-wea-app/spec.md Journeys table (27 rows, new-device rows J1, J2, J4, J11); walked live per run in A:/logs/receipts/<date>-wea-journeys/
+- [x] B16 specs/001-wea-app/spec.md Journeys table (27 rows, new-device rows J1, J2, J4, J11); walked live per run in A:/logs/receipts/<date>-wea-journeys/ (2026-12-05 run on b42cc75b0: results.md, 27 rows)
 - [x] B17 gap: demo for the main-model change waits on its live check on the box
 - [x] B18 gap: cases per flow not written for the fork's changes beyond the unit tests in ModelRoleSettings.test.tsx
 - [x] B19 gap: no ISO 25010 quality table for the fork's features
