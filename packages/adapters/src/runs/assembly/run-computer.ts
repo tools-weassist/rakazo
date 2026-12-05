@@ -8,6 +8,7 @@ import {
   COMPUTER_UNRESPONSIVE_ERROR,
   isComputerAllowanceUsed,
 } from "@rakazo/contracts";
+import { plainComputerLimitMessage } from "@rakazo/core";
 import { ComputerRecoveryRequiredError } from "../../computers/computer-lifecycle.js";
 import { isSandboxDamagedError } from "../../computers/sandbox/sandbox-errors.js";
 
@@ -29,6 +30,9 @@ export function computerRunError(error: unknown): string {
   if (error instanceof ComputerRecoveryRequiredError) return COMPUTER_RECOVERY_REQUIRED_ERROR;
   if (computerNeedsRecovery(error)) return COMPUTER_DAMAGED_ERROR;
   const message = error instanceof Error ? error.message : "";
+  // A full server or space is told as it is, so the user knows to wait rather than retry blindly.
+  const limit = plainComputerLimitMessage(message);
+  if (limit) return limit;
   return COMPUTER_RUN_ERRORS.has(message) || isComputerAllowanceUsed(message)
     ? message
     : COMPUTER_START_FAILED_ERROR;

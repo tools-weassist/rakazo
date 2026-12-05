@@ -40,13 +40,16 @@ export const MISSING_MODEL_RUN_ERROR = "Connect a model in Settings before runni
 export const COMPUTER_LIMIT_PATTERN =
   /Computer limit reached for (?:space \(max: \d+\)|this server \(max: \d+ running\))/i;
 
+export const COMPUTER_SPACE_FULL_ERROR =
+  "Your space is already running as many computers as it is allowed. Stop one, then try again.";
+export const COMPUTER_SERVER_FULL_ERROR =
+  "All computers on this server are in use right now. Yours starts when another stops, usually within a few minutes. Please try again then.";
+
 /** Plain words for a full server or space, or undefined when the text is not a computer limit. */
 export function plainComputerLimitMessage(text: string | undefined | null): string | undefined {
   const limit = text?.match(COMPUTER_LIMIT_PATTERN)?.[0];
   if (!limit) return undefined;
-  return /space/i.test(limit)
-    ? "Your space is already running as many computers as it is allowed. Stop one, then try again."
-    : "All computers on this server are in use right now. Yours starts when another stops, usually within a few minutes. Please try again then.";
+  return /space/i.test(limit) ? COMPUTER_SPACE_FULL_ERROR : COMPUTER_SERVER_FULL_ERROR;
 }
 
 /** A deployment model run while the organization has not chosen Wea credits. */
@@ -148,6 +151,8 @@ const APP_RUN_ERRORS = new Set([
   COMPUTER_PROVIDER_UNAVAILABLE_ERROR,
   COMPUTER_UNRESPONSIVE_ERROR,
   COMPUTER_START_FAILED_ERROR,
+  COMPUTER_SERVER_FULL_ERROR,
+  COMPUTER_SPACE_FULL_ERROR,
   COMPUTER_DAMAGED_ERROR,
   COMPUTER_RECOVERY_REQUIRED_ERROR,
   ...stuckWorkStatusMessages(),
