@@ -617,13 +617,10 @@ export function computerHomeStorage(
   dataDir: string,
   info: Docker.ContainerInspectInfo | undefined,
 ): { homePath: string; homeVolume?: { name: string; subpath: string } } {
-  const relative = path.relative(dataDir, serviceHomePath);
-  if (
-    !relative ||
-    relative === ".." ||
-    relative.startsWith(`..${path.sep}`) ||
-    path.isAbsolute(relative)
-  ) {
+  // Docker paths are POSIX; only a native Windows path (tests on a Windows gate) uses Windows rules.
+  const p = path.posix.isAbsolute(dataDir) ? path.posix : path;
+  const relative = p.relative(dataDir, serviceHomePath);
+  if (!relative || relative === ".." || relative.startsWith(`..${p.sep}`) || p.isAbsolute(relative)) {
     throw new Error("computer home must be inside the data directory");
   }
   const mount = info?.Mounts.find((entry) => entry.Destination === dataDir);
@@ -631,7 +628,7 @@ export function computerHomeStorage(
     if (!mount.Name) throw new Error("computer data volume has no name");
     return { homePath: serviceHomePath, homeVolume: { name: mount.Name, subpath: relative } };
   }
-  return { homePath: mount?.Source ? path.join(mount.Source, relative) : serviceHomePath };
+  return { homePath: mount?.Source ? p.join(mount.Source, relative) : serviceHomePath };
 }
 
 export function assertVolumeSubpathSupport(apiVersion: string) {

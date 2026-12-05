@@ -2228,7 +2228,8 @@ describe("graphical computer spec", () => {
     ).toEqual({ url: "http://127.0.0.1:55101/v1/desktop", token: "secret" });
   });
 
-  it("restricts computer control argv to supervisor shapes", () => {
+  // Runs a #!/bin/sh launcher from Python, which Windows cannot exec.
+  it.skipIf(process.platform === "win32")("restricts computer control argv to supervisor shapes", () => {
     const controlPath = path.resolve(import.meta.dirname, "../../computer/control.py");
     const result = spawnSync(
       "python3",

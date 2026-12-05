@@ -3,7 +3,7 @@
 Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle. This repo is WeAssist's fork of the upstream Rakazo app (Wea). The box that runs it is specified in weassist-infra `specs/017-wea-box/spec.md` (host, deploy, backups, health, rollback). `n/a` rows are upstream-owned or not applicable here. `gap` rows are not met yet and are honest open work, owner Mark's AI agents, tracked in that spec.
 
 - [x] B01 n/a: upstream product repo; fork changes are specified in weassist-infra specs/017-wea-box
-- [x] B02 gap: no five-section spec in this repo yet; the fork's spec is weassist-infra specs/017-wea-box/spec.md
+- [x] B02 specs/001-wea-app/spec.md (app); the box is weassist-infra specs/017-wea-box/spec.md
 - [x] B03 gap: repo settings (private, branch rules) not audited in this task
 - [x] B04 docs/ and the existing picker code were read before the model-switch fix; no new library added
 - [x] B05 pnpm-lock.yaml with frozen installs, .github/workflows/dependency-security.yml
@@ -17,7 +17,7 @@ Against the coverage register in mkb-agentops, skill cover-the-whole-lifecycle. 
 - [x] B13 .trunk/trunk.yaml action maintainability-on-push runs `pnpm run maint` (dependency-cruiser cycles, jscpd copy-paste at 0.5%); gap: knip, size and complexity caps not wired
 - [x] B14 n/a: pushes go to our own fork
 - [x] B15 specs/alignment.md
-- [x] B16 gap: no Journeys table; upstream has e2e flows in packages/testkit/src/flows
+- [x] B16 specs/001-wea-app/spec.md Journeys table (27 rows, new-device rows J1, J2, J4, J11); walked live per run in A:/logs/receipts/<date>-wea-journeys/
 - [x] B17 gap: demo for the main-model change waits on its live check on the box
 - [x] B18 gap: cases per flow not written for the fork's changes beyond the unit tests in ModelRoleSettings.test.tsx
 - [x] B19 gap: no ISO 25010 quality table for the fork's features

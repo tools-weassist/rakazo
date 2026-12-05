@@ -4,14 +4,16 @@ Chat with your bots, answer their questions, watch their computers and take call
 
 ## Install
 
-- iPhone, iPhone Duo and iPad: [App Store](https://apps.apple.com/app/rakazo/id6801531099).
-- Android: [Google Play](https://play.google.com/store/apps/details?id=com.rakazo.app).
+- Android: open [wea.weassist.io/download](https://wea.weassist.io/download) on the phone and choose
+  **Download the Wea Android app**. It is a direct APK, not yet on Google Play, so allow installs from
+  unknown apps when Android asks.
+- iPhone and iPad: no Wea app yet. Use Wea in the phone's browser.
 
 You can also choose **Get the mobile app** from the account menu in the web or desktop app.
 
 ## Sign in
 
-Sign in with your rakazo.com account. To use your own server instead, tap **Use a custom server** on
+Sign in with the same Wea account you use at wea.weassist.io. To use your own server instead, tap **Use a custom server** on
 the sign-in screen and enter its address. For a server on your local network, follow
 [Connecting a phone on the same network](./self-host-clients.md#connecting-a-phone-on-the-same-network).
 

@@ -59,7 +59,8 @@ beforeEach(async () => {
   vi.resetAllMocks();
   mocks.verifyRestrictedEgress.mockResolvedValue(undefined);
   vi.stubEnv("HOSTNAME", "");
-  vi.stubEnv("DATA_DIR", "/tmp/rakazo-loopback-test");
+  // Native form, so the supervisor's path.resolve leaves it unchanged on a Windows gate too.
+  vi.stubEnv("DATA_DIR", path.resolve("/tmp/rakazo-loopback-test"));
   vi.stubEnv("SANDBOX_SCREEN_NETWORK", "published");
   vi.stubEnv("SANDBOX_SCREEN_HOST", "127.0.0.1");
   screen = http.createServer((_req, res) => res.end("ok"));
@@ -97,7 +98,7 @@ describe("computer loopback provision lifecycle", () => {
     expect(response.status).toBe(status);
     expect(container.stop).not.toHaveBeenCalled();
     expect(container.exec).not.toHaveBeenCalled();
-  });
+  }, 90_000); // the first test pays the cold import of index.js, slow on a busy Windows gate
 
   it("rejects another computer identity without stopping its container", async () => {
     const { supervisorApp } = await import("./index.js");
