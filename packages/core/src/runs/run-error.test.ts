@@ -758,6 +758,14 @@ it("sends spent computer hours to billing", () => {
   });
 });
 
+it("says which computer limit stopped the run", () => {
+  const limit = "Computer limit reached for this server (max: 2 running)";
+  expect(normalizeRunError(`sandbox setup failed: ${limit}`)).toEqual({
+    summary: limit,
+    details: `sandbox setup failed: ${limit}`,
+  });
+});
+
 it("does not expose malformed fallback metadata as user-facing copy", () => {
   expect(
     normalizeRunError(

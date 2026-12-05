@@ -36,6 +36,9 @@ export const MODEL_REQUEST_LIMIT_ERROR =
   "This connection's request limit is too small. Choose another model.";
 
 export const MISSING_MODEL_RUN_ERROR = "Connect a model in Settings before running bots.";
+/** The supervisor's 429 text for a full space or a full server. */
+export const COMPUTER_LIMIT_PATTERN =
+  /Computer limit reached for (?:space \(max: \d+\)|this server \(max: \d+ running\))/i;
 
 /** A deployment model run while the organization has not chosen Wea credits. */
 export const HOSTED_MODEL_CREDITS_REQUIRED_ERROR =
@@ -300,6 +303,9 @@ export function normalizeRunError(
     };
   }
   if (isComputerAllowanceUsed(trimmed)) return { summary: details, details, recovery: "plan" };
+  // A computer cap (per space or for the whole server) says which, so the user knows to wait.
+  const computerLimit = trimmed.match(COMPUTER_LIMIT_PATTERN)?.[0];
+  if (computerLimit) return { summary: computerLimit, details };
   // Preserve only known recovery advice: provider diagnostics can also be plain text.
   if (APP_RUN_ERRORS.has(trimmed)) {
     return MODEL_OUTPUT_RUN_ERRORS.has(trimmed)

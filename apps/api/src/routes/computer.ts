@@ -36,7 +36,13 @@ import {
   ComputerCommandSchema,
   foldComputerCommands,
 } from "@rakazo/contracts";
-import { ACTIVE_RUN_STATUSES, ClientError, computerUsingRuns, scrollDirection } from "@rakazo/core";
+import {
+  ACTIVE_RUN_STATUSES,
+  COMPUTER_LIMIT_PATTERN,
+  ClientError,
+  computerUsingRuns,
+  scrollDirection,
+} from "@rakazo/core";
 import { addScreenProxyCapability } from "@rakazo/core/node/screen-capability";
 import type { ComputerRunEnd } from "@rakazo/db";
 import {
@@ -147,6 +153,10 @@ export function computerRoutes(ctx: RouterContext) {
           if (isRecordNotFound(error)) {
             throw new ClientError("NOT_FOUND", "Computer no longer exists");
           }
+          // A full space or server is the user's to wait out, so they see which cap stopped it.
+          const limit =
+            error instanceof Error ? error.message.match(COMPUTER_LIMIT_PATTERN)?.[0] : undefined;
+          if (limit) throw new ClientError("TOO_MANY_REQUESTS", limit);
           throw error;
         } finally {
           await releaseComputerExecutionLease(deps.prisma, lease);

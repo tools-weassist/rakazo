@@ -26,7 +26,12 @@ import {
   WorkspaceTooLargeError,
 } from "@rakazo/adapter-kit";
 import { COMPUTER_UNRESPONSIVE_ERROR } from "@rakazo/contracts";
-import { cancelResponseBody, ResponseTooLargeError, requestDeadline } from "@rakazo/core";
+import {
+  COMPUTER_LIMIT_PATTERN,
+  cancelResponseBody,
+  ResponseTooLargeError,
+  requestDeadline,
+} from "@rakazo/core";
 import { boundedSandboxCommandTimeoutMs } from "@rakazo/core/node/sandbox-command";
 import { resolveSupervisorToken } from "@rakazo/core/node/secrets-guard";
 import { outgoingCorrelationHeaders } from "@rakazo/logging";
@@ -185,9 +190,7 @@ export class DockerSandboxProvider implements SandboxProvider {
     if (!res.ok) {
       const detail = await safeBody(res, context.signal);
       // Match team-screen style: regex on safeBody (already ≤200 chars), not JSON.parse.
-      const limitError = detail.match(
-        /Computer limit reached for (?:space \(max: \d+\)|this server \(max: \d+ running\))/i,
-      )?.[0];
+      const limitError = detail.match(COMPUTER_LIMIT_PATTERN)?.[0];
       if (res.status === 429 && limitError) {
         throw new Error(limitError);
       }
