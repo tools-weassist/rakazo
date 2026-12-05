@@ -8,7 +8,7 @@ const PAGE_REVIEW_PATH = /^\/review(?:\/[A-Za-z0-9_-]{1,200})?\/?$/;
 const INVITE_PATH = /^\/(invite|join)\/[A-Za-z0-9_-]{1,200}$/;
 
 // A signed-in app page (a bot chat, a group, an artifact, a nav link, the board) opened while signed out.
-const APP_PATH = /^\/app(?:\/(?:g|artifacts|x)\/[A-Za-z0-9_-]{1,200}|\/[A-Za-z0-9_-]{1,200})?\/?$/;
+const APP_PATH = /^\/app\/(?:(?:g|artifacts|x)\/[A-Za-z0-9_-]{1,200}|[A-Za-z0-9_-]{1,200})$/;
 
 /** The page sign-in or sign-up may return to; anything else is ignored, so `next` can't redirect off the app. */
 export function signInNext(next: string | null): string | null {
