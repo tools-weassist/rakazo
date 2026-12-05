@@ -52,7 +52,7 @@ vi.mock("@rakazo/ui-web", async (importOriginal) => {
   };
 });
 
-import { GroupSettings } from "./GroupPanel";
+import { CreateGroupForm, GroupSettings } from "./GroupPanel";
 
 const group: Group = {
   id: "group-1",
@@ -360,4 +360,15 @@ describe("GroupSettings", () => {
         ?.getAttribute("aria-checked"),
     ).toBe("true");
   });
+});
+
+it("picks a bot from its name while creating a group, keeping the draft", async () => {
+  await act(async () => {
+    root.render(<CreateGroupForm bots={bots} onCancel={vi.fn()} onCreate={vi.fn()} />);
+  });
+  const name = [...container.querySelectorAll("button")].find(
+    (el) => el.textContent === bots[0].name,
+  )!;
+  await act(async () => name.click());
+  expect(container.textContent).toContain("Members (1)");
 });

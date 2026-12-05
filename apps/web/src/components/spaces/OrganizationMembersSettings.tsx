@@ -54,8 +54,8 @@ export function OrganizationMembersSettings({
   /** A link the browser would not copy, offered to copy by hand. */
   const [manualLink, setManualLink] = useState<string | null>(null);
 
-  async function copyLink(url: string) {
-    if (await writeClipboard(url)) toast(t`Invite link copied`);
+  async function copyLink(url: string, copied = t`Invite link copied`) {
+    if (await writeClipboard(url)) toast(copied);
     else setManualLink(url);
   }
 
@@ -66,7 +66,8 @@ export function OrganizationMembersSettings({
     onSaved: async (sent) => {
       setEmail("");
       if (sent.emailed) toast(t`Invitation sent`);
-      else await copyLink(sent.url);
+      // Unverified inviters and addresses past their daily limit get a link, never an email.
+      else await copyLink(sent.url, t`Email not sent. Verify your email to send invites. Link copied.`);
     },
   });
   const change = useSave({

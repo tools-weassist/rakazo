@@ -678,6 +678,16 @@ describe("Docker sandbox", () => {
     ).rejects.toThrow("Computer limit reached for space (max: 5)");
   });
 
+  it("translates a 429 host-wide computer limit from the supervisor", async () => {
+    const error = "Computer limit reached for this server (max: 2 running)";
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error }, { status: 429 })));
+    const provider = new DockerSandboxProvider("http://supervisor.test", "test-token");
+
+    await expect(
+      provider.provision({ botId: "bot", homePath: "/tmp/bot" }, context),
+    ).rejects.toThrow(error);
+  });
+
   it("refuses a file over a read's size limit by type and returns one at the limit", async () => {
     const content = new TextEncoder().encode("portable");
     // The supervisor reads one byte past the limit and answers 413 when the file has it.

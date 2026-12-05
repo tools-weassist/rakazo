@@ -4,8 +4,8 @@
 
 Wea is WeAssist's internal pilot of the Rakazo app: people chat with AI bots that each have their own
 computer, routines and approvals. It runs at `wea.weassist.io` behind Cloudflare Access (Google
-sign-in, `weassist.io` and `workstackos.com` addresses), with sign-up closed, so people arrive by
-invitation. The fork's brand changes are listed in `WEA-PILOT.md`.
+sign-in, `weassist.io` and `workstackos.com` addresses). Sign-up is open behind Access (`SIGNUPS_ENABLED=true` in the box override), so only
+staff addresses can reach it; messaging sign-up stays closed. The fork's brand changes are listed in `WEA-PILOT.md`.
 
 ## Why
 
@@ -39,7 +39,7 @@ for a yes before anything goes out, on a box WeAssist controls.
 | # | Journey | User and entry point | Device or visit | Failure and the path back | Walked by |
 |---|---------|----------------------|-----------------|---------------------------|-----------|
 | J1 | Reach the site | Anyone, `wea.weassist.io` | New device, cleared browser | Outside address: Access refuses; Support link on sign-in | Live walk, `curl -I /sign-up` 302 to Access |
-| J2 | Sign up (closed) | New address, `/sign-up` | New device | "Registration is closed"; ask an admin for an invite | Live walk, `Auth.test.tsx` |
+| J2 | Sign up | Staff address past Access, `/sign-up/email` | New device | New account lands in onboarding; Account menu > Delete account removes it | Live walk, `Auth.test.tsx` |
 | J3 | Sign in | Member, `/sign-in` | Return visit | Wrong password: error, **Forgot password** | Live walk, `Auth.test.tsx` |
 | J4 | Open a saved app link signed out | Member, `/app/<bot>` from a bookmark or message | Cleared browser | Sent to sign-in, then back to that same page | `sign-in-next.test.ts`, live walk |
 | J5 | Reset password | Member, `/forgot-password` then email link `/reset-password` | Any | Expired link: request a new one | `Auth.test.tsx` |
@@ -47,14 +47,14 @@ for a yes before anything goes out, on a box WeAssist controls.
 | J7 | Onboarding | New member, `/onboarding` | First visit | Model step can be skipped; resume at `/onboarding/model` | `Onboarding.test.tsx` |
 | J8 | Chat with a bot | Member, `/app/<bot>` | Desktop and narrow screen | Bot error shows in the chat with a retry | Live walk |
 | J9 | Spaces | Member, **Create > New private space**, space actions menu | Desktop | Name required; settings from the actions menu | Live walk |
-| J10 | Invite by email or link | Space admin, space settings > Members | Desktop | Unverified inviter or daily limit: toast says why and copies the link | `SpaceMembersSettings.test.tsx`, live walk |
+| J10 | Invite by email or link | Admin, space settings > Members or Settings > Organization > Invite people | Desktop | Unverified inviter or daily limit: toast says why and copies the link | `SpaceMembersSettings.test.tsx`, `OrganizationSettingsPanel.test.tsx`, live walk |
 | J11 | Accept an invite | Invitee, `/invite/<token>` or `/join/<id>` | New device | Signed out: sign-in or new account returns to the invite | `Invite.test.tsx`, `sign-in-next.test.ts` |
 | J12 | Members and roles | Admin, Settings > Organization | Desktop | Last admin cannot be removed | `OrganizationSettingsPanel.test.tsx` |
 | J13 | Bots | Member, **Create > New bot / Templates**, bot panel | Desktop and narrow | Name kept on reload | Live walk |
 | J14 | Group chats | Member, **Create > New group chat** | Desktop | Fewer than 2 bots: Create stays off | Live walk |
 | J15 | Models | Member, Settings > Models, bot panel **Model** | Desktop | No own provider: picker offers **Connect** | `ModelRoleSettings.test.tsx`, live walk |
 | J16 | Approvals | Member, Settings > Approvals, cards in chat | Desktop and Android | Declined action is not run | Live walk |
-| J17 | Computer wake, use, view | Member, bot panel **Computer > Wake / Open** | Desktop | Server full: "Computer limit reached for this server", try later | `computer-loopback.test.ts`, live walk |
+| J17 | Computer wake, use, view | Member, bot panel **Computer > Wake / Open** | Desktop | Server full: "Computer limit reached for this server", try later | `computer-loopback.test.ts`, `docker-sandbox.test.ts`, live walk |
 | J18 | Routines | Member, bot panel **New routine** or ask in chat | Desktop | Bad schedule: inline error | Live walk |
 | J19 | Usage and limits | Member, Settings > Usage | Desktop | Over a cap: 429 with a clear message | Live walk |
 | J20 | Settings | Member, account menu > Settings | Return visit | Each change survives a reload | Live walk |

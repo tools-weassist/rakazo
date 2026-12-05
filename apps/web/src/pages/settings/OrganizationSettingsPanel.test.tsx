@@ -389,7 +389,7 @@ describe("organization members", () => {
       email: "cy@example.test",
     });
     expect(copy).toHaveBeenCalledWith("https://app.example.test/join/invitation-1");
-    expect(toast).toHaveBeenCalledWith("Invite link copied");
+    expect(toast).toHaveBeenCalledWith("Email not sent. Verify your email to send invites. Link copied.");
 
     organizations.members.setRole.mockResolvedValue({ ok: true });
     await act(async () => button("Make admin")?.click());

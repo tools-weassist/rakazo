@@ -105,10 +105,6 @@ export function ShellSidePanel({
               bots={bots}
               onCancel={() => setPanel(null)}
               onCreate={(input) => createGroup(input)}
-              onOpenBot={(botId) => {
-                setPanel(null);
-                openBot(botId);
-              }}
             />
           ) : null}
           {panel === "group-settings" && activeGroup ? (

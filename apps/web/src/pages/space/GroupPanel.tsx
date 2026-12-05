@@ -106,7 +106,8 @@ function MemberPicker({
             >
               <button
                 type="button"
-                onClick={() => onOpenBot?.(bot.id)}
+                // While creating a group there is no profile to open, and leaving would drop the draft.
+                onClick={() => (onOpenBot ? onOpenBot(bot.id) : toggle(bot.id))}
                 className="flex min-w-0 flex-1 items-center gap-3 text-start"
               >
                 <BotAvatar
@@ -144,12 +145,10 @@ export function CreateGroupForm({
   bots,
   onCancel,
   onCreate,
-  onOpenBot,
 }: {
   bots: Bot[];
   onCancel: () => void;
   onCreate: (input: { name: string; botIds: string[] }) => Promise<void>;
-  onOpenBot?: (botId: string) => void;
 }) {
   const { t } = useLingui();
   const nameId = useId();
@@ -207,7 +206,6 @@ export function CreateGroupForm({
         bots={bots}
         selected={selected}
         onChange={setSelected}
-        onOpenBot={onOpenBot}
         initiallyExpanded
       />
       <Button
