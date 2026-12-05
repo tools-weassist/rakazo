@@ -78,12 +78,12 @@ export function SpaceMembersSettings({
   }, [rpc, space.id, reload]);
 
   /** Copies the link; only when that fails is the link shown, to copy by hand. */
-  async function copy(url: string) {
+  async function copy(url: string, copied = t`Invite link copied`) {
     try {
       if (!navigator.clipboard) throw new Error("No clipboard");
       await navigator.clipboard.writeText(url);
       setInviteUrl(null);
-      toast(t`Invite link copied`);
+      toast(copied);
     } catch {
       setInviteUrl(url);
     }
@@ -163,7 +163,8 @@ export function SpaceMembersSettings({
         current ? { ...current, openInvites: (current.openInvites ?? 0) + 1 } : current,
       );
       if (sent.emailed) toast(t`Invitation sent`);
-      else await copy(sent.url);
+      // Unverified inviters and addresses past their daily limit get a link, never an email.
+      else await copy(sent.url, t`Email not sent. Verify your email to send invites. Link copied.`);
     },
   });
   // A failure to add or invite someone to another Space stays with that Space.

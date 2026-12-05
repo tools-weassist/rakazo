@@ -2,6 +2,7 @@ import { ORPCError } from "@orpc/server";
 import { sendInvitationEmail, spaceInvitationEmail } from "@rakazo/auth";
 import type { Actor, SpaceNavigation } from "@rakazo/contracts";
 import type { createGroupRepos, createRepos, PrismaClient } from "@rakazo/db";
+import { getLogger } from "@rakazo/logging";
 import {
   acceptSpaceInvite,
   addSpaceMember,
@@ -250,6 +251,22 @@ export function spacesRoutes(ctx: RouterContext) {
                     spaceInvitationEmail(email.to, { ...email, url }, locale),
                   )
                 : false;
+              if (input.email && !emailed) {
+                const inviter = await deps.prisma.user.findUnique({
+                  where: { id: context.actor.userId },
+                  select: { emailVerified: true },
+                });
+                getLogger().warn("space.invite.not_emailed", {
+                  "space.id": input.spaceId,
+                  reason: !deps.email
+                    ? "no_email_provider"
+                    : !inviter?.emailVerified
+                      ? "inviter_unverified"
+                      : email
+                        ? "send_failed"
+                        : "recipient_daily_limit",
+                });
+              }
               return {
                 url,
                 expiresAt: invite.expiresAt.toISOString(),

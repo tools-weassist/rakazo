@@ -342,6 +342,24 @@ it("tags guests, and says before inviting someone by email that they are outside
   await vi.waitFor(() => expect(toast).toHaveBeenCalledWith("Invitation sent"));
   expect(host.querySelector('input[aria-label="Email"]')).toBeNull();
 
+  // Not emailed (unverified inviter, daily limit): says so and copies the link instead.
+  const writeText = vi.fn(async () => undefined);
+  Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  rpc.spaces.invites.create.mockResolvedValue({
+    url: "https://rakazo.example/invite/token-4",
+    expiresAt: new Date().toISOString(),
+    emailed: false,
+  });
+  await act(async () => buttonNamed("Invite by email")?.click());
+  await type("dee@example.test");
+  await act(async () => buttonNamed("Invite")?.click());
+  await vi.waitFor(() =>
+    expect(toast).toHaveBeenCalledWith(
+      "Email not sent. Verify your email to send invites. Link copied.",
+    ),
+  );
+  expect(writeText).toHaveBeenCalledWith("https://rakazo.example/invite/token-4");
+
   // Someone already in the organization is added directly.
   rpc.spaces.members.add.mockResolvedValue({ ok: true });
   await act(async () => buttonNamed("Invite by email")?.click());
@@ -351,5 +369,5 @@ it("tags guests, and says before inviting someone by email that they are outside
     spaceId: space.id,
     userId: "user-colleague",
   });
-  expect(rpc.spaces.invites.create).toHaveBeenCalledTimes(1);
+  expect(rpc.spaces.invites.create).toHaveBeenCalledTimes(2);
 });
