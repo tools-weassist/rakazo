@@ -13,6 +13,10 @@
   document.documentElement.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0a0a0a");
+  // Landing motion starts hidden only when motion is allowed (wea-motion.css .wm-js).
+  if (typeof matchMedia === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("wm-js");
+  }
   // macOS draws regular text at 420 (see --font-weight-normal); iPads report a Mac platform too.
   const nav = typeof navigator === "object" ? navigator : undefined;
   if (nav && /^Mac/.test(nav.platform || "") && !(nav.maxTouchPoints > 1)) {

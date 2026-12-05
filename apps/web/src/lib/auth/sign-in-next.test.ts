@@ -35,3 +35,10 @@ it("returns to a Page review or the shared Pages list, including a trailing slas
   for (const next of ["//review/page-1", "/review//", "/review/../app", "/review/%2fapp"])
     expect(signInNext(next)).toBeNull();
 });
+
+it("returns to the app page opened while signed out", () => {
+  for (const next of ["/app", "/app/bot_1", "/app/g/grp-1", "/app/artifacts", "/app/artifacts/a1", "/app/x/l1", "/app/board"])
+    expect(signInNext(next)).toBe(next);
+  for (const next of ["//app/x", "/app/../admin", "/app/g/", "/app/a/b/c", "/app/%2f"])
+    expect(signInNext(next)).toBeNull();
+});
