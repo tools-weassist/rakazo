@@ -23,6 +23,7 @@ import {
   ClientError,
   computerUsingRuns,
   isRetryableError,
+  plainComputerLimitMessage,
   pollUntil,
 } from "@rakazo/core";
 import { parseScreenLeaseId, screenLeaseId } from "@rakazo/core/node/screen-lease";
@@ -714,7 +715,11 @@ export async function provisionComputer(
                 ? "quarantined"
                 : reconnecting && !existing.restorePending && !incomplete
                   ? "running"
-                  : "error",
+                  : // A full server or space is waited out, not a fault: the computer stays as it was.
+                    plainComputerLimitMessage(error instanceof Error ? error.message : "") &&
+                      (existing.state === "stopped" || existing.state === "suspended")
+                    ? existing.state
+                    : "error",
             ...(kept
               ? {
                   providerRef: kept.providerRef,

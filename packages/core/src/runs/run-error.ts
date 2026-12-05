@@ -40,6 +40,15 @@ export const MISSING_MODEL_RUN_ERROR = "Connect a model in Settings before runni
 export const COMPUTER_LIMIT_PATTERN =
   /Computer limit reached for (?:space \(max: \d+\)|this server \(max: \d+ running\))/i;
 
+/** Plain words for a full server or space, or undefined when the text is not a computer limit. */
+export function plainComputerLimitMessage(text: string | undefined | null): string | undefined {
+  const limit = text?.match(COMPUTER_LIMIT_PATTERN)?.[0];
+  if (!limit) return undefined;
+  return /space/i.test(limit)
+    ? "Your space is already running as many computers as it is allowed. Stop one, then try again."
+    : "All computers on this server are in use right now. Yours starts when another stops, usually within a few minutes. Please try again then.";
+}
+
 /** A deployment model run while the organization has not chosen Wea credits. */
 export const HOSTED_MODEL_CREDITS_REQUIRED_ERROR =
   "Connect your own API key in Models or choose Wea credits in Billing.";
@@ -304,7 +313,7 @@ export function normalizeRunError(
   }
   if (isComputerAllowanceUsed(trimmed)) return { summary: details, details, recovery: "plan" };
   // A computer cap (per space or for the whole server) says which, so the user knows to wait.
-  const computerLimit = trimmed.match(COMPUTER_LIMIT_PATTERN)?.[0];
+  const computerLimit = plainComputerLimitMessage(trimmed);
   if (computerLimit) return { summary: computerLimit, details };
   // Preserve only known recovery advice: provider diagnostics can also be plain text.
   if (APP_RUN_ERRORS.has(trimmed)) {

@@ -27,6 +27,7 @@ import {
   MODEL_UNPRICED_FOR_CREDITS_ERROR,
   modelFallbackFailure,
   normalizeRunError,
+  plainComputerLimitMessage,
   userRunError,
   VERBATIM_TOOL_RESULT_TOO_LARGE_ERROR,
 } from "./run-error.js";
@@ -761,9 +762,14 @@ it("sends spent computer hours to billing", () => {
 it("says which computer limit stopped the run", () => {
   const limit = "Computer limit reached for this server (max: 2 running)";
   expect(normalizeRunError(`sandbox setup failed: ${limit}`)).toEqual({
-    summary: limit,
+    summary: plainComputerLimitMessage(limit),
     details: `sandbox setup failed: ${limit}`,
   });
+  expect(plainComputerLimitMessage(limit)).toContain("All computers on this server are in use");
+  expect(plainComputerLimitMessage("Computer limit reached for space (max: 3)")).toContain(
+    "Stop one",
+  );
+  expect(plainComputerLimitMessage("something else")).toBeUndefined();
 });
 
 it("does not expose malformed fallback metadata as user-facing copy", () => {

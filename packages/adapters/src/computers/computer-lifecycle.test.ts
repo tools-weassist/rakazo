@@ -2243,6 +2243,19 @@ describe("Team Computer wake", () => {
     expect(activation(harness)?.state).toBe("running");
   });
 
+  it("leaves a stopped computer asleep, not in error, when the server is full", async () => {
+    const harness = wakeHarness("stopped");
+    vi.mocked(harness.sandbox.provision).mockRejectedValue(
+      new Error("Computer limit reached for this server (max: 2 running)"),
+    );
+
+    await expect(boot(harness)).rejects.toThrow("Computer limit reached");
+
+    expect(harness.prisma.computer.updateMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ state: "stopped" }) }),
+    );
+  });
+
   it("starts the active-lifetime clock when a stopped computer starts", async () => {
     const harness = wakeHarness("stopped", undefined, {}, { runningSince: null });
     const before = Date.now();

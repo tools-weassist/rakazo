@@ -54,7 +54,7 @@ for a yes before anything goes out, on a box WeAssist controls.
 | J14 | Group chats | Member, **Create > New group chat** | Desktop | Fewer than 2 bots: Create stays off | Live walk |
 | J15 | Models | Member, Settings > Models, bot panel **Model** | Desktop | No own provider: picker offers **Connect** | `ModelRoleSettings.test.tsx`, live walk |
 | J16 | Approvals | Member, Settings > Approvals, cards in chat | Desktop and Android | Declined action is not run | Live walk |
-| J17 | Computer wake, use, view | Member, bot panel **Computer > Wake / Open** | Desktop | Server full: "Computer limit reached for this server", try later | `computer-loopback.test.ts`, `docker-sandbox.test.ts`, live walk |
+| J17 | Computer wake, use, view | Member, bot panel **Computer > Wake / Open** | Desktop | Server or space full: plain message ("All computers on this server are in use right now. Yours starts when another stops, usually within a few minutes. Please try again then.") on Wake and in chat; the computer stays asleep, never "error" or "Recover" | `computer-loopback.test.ts`, `docker-sandbox.test.ts`, live walk |
 | J18 | Routines | Member, bot panel **New routine** or ask in chat | Desktop | Bad schedule: inline error | Live walk |
 | J19 | Usage and limits | Member, Settings > Usage | Desktop | Over a cap: 429 with a clear message | Live walk |
 | J20 | Settings | Member, account menu > Settings | Return visit | Each change survives a reload | Live walk |
